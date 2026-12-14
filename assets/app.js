@@ -10,7 +10,6 @@
     function renderPapers() {
       const query = $('search-input').value.trim().toLowerCase();
       const visible = papers.filter(p => `${p.title} ${p.goal} ${p.tags.join(' ')} ${p.category} ${p.year} ${p.authors} ${p.venue}`.toLowerCase().includes(query));
-      $('result-count').textContent = `${visible.length} ${visible.length === 1 ? 'paper' : 'papers'}${visible.length !== papers.length ? ' / 22' : ''}`;
       $('papers').innerHTML = visible.length ? visible.map(p => `<article class="paper ${completed.has(p.id) ? 'done' : ''}" id="paper-${p.id}"><input type="checkbox" data-id="${p.id}" ${completed.has(p.id) ? 'checked' : ''} aria-label="${escapeHtml(p.title)} 학습 완료"><div><div class="paper-title"><span class="paper-num">${String(p.id).padStart(2,'0')}</span><h3><a href="notes/${p.arxiv}.html">${escapeHtml(p.title)}</a></h3></div><div class="bibliography">${escapeHtml(p.authors)}<br><span>${escapeHtml(p.venue)}</span></div><div class="tags">${p.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div></div><div class="paper-meta"><span class="category">${escapeHtml(p.category)}</span><a class="paper-link" href="https://arxiv.org/abs/${p.arxiv}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(p.title)} arXiv 새 탭에서 열기">arXiv <svg class="icon"><use href="#external"/></svg></a></div></article>`).join('') : '<div class="empty"><strong>검색 결과가 없습니다.</strong>검색어를 변경해 보세요.</div>';
     }
     function renderProgress() {
