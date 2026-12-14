@@ -74,7 +74,7 @@
     @media (max-width:760px) { .topbar { padding:16px 18px 0; } .topline { gap:10px; } .breadcrumb { gap:6px; font-size:14px; } .breadcrumb .owner,.breadcrumb .slash { display:none; } .top-actions .profile-link { display:none; } .page { padding:22px 16px 0; } .layout { grid-template-columns:1fr; } aside { display:grid; grid-template-columns:1fr 1fr; gap:20px; } aside section { margin:0; } aside .about { display:none; } .repo-heading h1 { font-size:28px; } .repo-heading .status { display:none; } .hero h2 { font-size:32px; } .hero { padding:24px 20px; } .roadmap { grid-template-columns:repeat(2,1fr); row-gap:20px; } .section-heading .hint { display:none; } .nav { gap:22px; } footer { margin-top:20px; } }
     @media (max-width:440px) { .paper { padding:15px 12px; gap:8px; grid-template-columns:minmax(0,1fr); } .paper-meta { grid-column:1; flex-direction:row; align-items:center; gap:10px; } .paper-title { gap:6px; } .paper-title h3 { font-size:15px; } .paper-link { margin-left:auto; } .toolbar { flex-wrap:wrap; } .search { flex-basis:100%; min-height:35px; } aside { grid-template-columns:1fr; } .hero h2 { font-size:30px; } footer { flex-direction:column; gap:5px; } }
   
-.topbar{padding-bottom:20px}.roadmap{margin-top:0;padding-top:0;border:0}.bibliography{font-size:13px;color:var(--muted);margin:7px 0;line-height:1.8}.note-page{max-width:960px;margin:32px auto;padding:0 24px}.note-content{padding:24px}.note-content h2{font-size:24px}.note-content p{white-space:pre-wrap}.note-placeholder{color:var(--muted)}
+.topbar{padding-bottom:20px}.roadmap{margin-top:0;padding-top:0;border:0}.bibliography{font-size:13px;color:var(--muted);margin:7px 0;line-height:1.8}.note-page{max-width:960px;margin:32px auto;padding:0 24px}.note-content{padding:0;margin:28px 0}.note-content h2{font-size:24px}.note-content p{white-space:pre-wrap}.note-placeholder{color:var(--muted)}
 
 .external-link-icon { width:12px; height:12px; }
 
@@ -83,3 +83,7 @@
 .step { min-width:0; overflow-wrap:anywhere; }
 .note-page h1 { overflow-wrap:anywhere; }
 @media (max-width:440px) { .breadcrumb strong { overflow-wrap:anywhere; } .breadcrumb { min-width:0; } .tag { overflow-wrap:anywhere; max-width:100%; } }
+
+.note-metadata { padding:18px 22px; background:var(--canvas); }
+.note-metadata .bibliography { margin:0; }
+.note-metadata > p:last-child { margin:0; font-size:13px; line-height:1.8; }
