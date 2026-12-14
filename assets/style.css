@@ -37,7 +37,7 @@
     .badge span { background:var(--soft); padding:0 8px; } .badge b { padding:0 8px; background:var(--green); color:var(--bg); font-weight:500; } .badge.blue b { background:var(--blue); } .badge.purple b { background:var(--purple); }
     .roadmap { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); margin-top:25px; padding-top:23px; gap:14px; }
     .step-num { display:flex; align-items:center; gap:8px; font:10px ui-monospace,monospace; color:var(--muted); margin-bottom:9px; } .step-num:after { content:""; height:1px; flex:1; background:var(--line); }
-    .step strong { font-size:12px; } .step small { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
+    .step strong { display:block; font-size:12px; line-height:1.5; min-height:3em; text-wrap:balance; } .step small { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
     .section-heading { display:flex; align-items:center; gap:8px; margin:28px 0 13px; } .section-heading h2 { font-size:16px; margin:0; } .section-heading .hint { margin-left:auto; font-size:11px; color:var(--muted); }
     .toolbar { display:flex; gap:9px; margin-bottom:12px; } .search { display:flex; align-items:center; gap:9px; border:1px solid var(--line); padding:6px 11px; border-radius:6px; flex:1; color:var(--muted); min-width:0; }
     .search:focus-within { outline:2px solid var(--blue); outline-offset:-1px; } .search input { border:0; outline:0; background:transparent; width:100%; color:var(--text); font-size:12px; min-width:0; }
