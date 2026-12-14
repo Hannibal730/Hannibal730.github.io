@@ -27,8 +27,8 @@
 const bibliography = {
   "2306.16927": {
     "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, Hongyang Li",
-    "venue": "IEEE TPAMI",
-    "source": "https://arxiv.org/abs/2306.16927"
+    "venue": "IEEE TPAMI 2024",
+    "source": "https://hub.hku.hk/handle/10722/351368"
   },
   "1011.0686": {
     "authors": "Stephane Ross, Geoffrey J. Gordon, J. Andrew Bagnell",
@@ -82,7 +82,7 @@ const bibliography = {
   },
   "1803.10122": {
     "authors": "David Ha, Jürgen Schmidhuber",
-    "venue": "arXiv preprint (게재지 미확인)",
+    "venue": "arXiv 2018",
     "source": "https://arxiv.org/abs/1803.10122"
   },
   "1811.04551": {
@@ -117,23 +117,23 @@ const bibliography = {
   },
   "2605.28544": {
     "authors": "Chen Shi, Jinrui Xu, Shaoshuai Shi, Kehua Sheng, Bo Zhang, Li Jiang",
-    "venue": "CVPR",
-    "source": "https://arxiv.org/abs/2605.28544"
+    "venue": "NeurIPS 2026",
+    "source": "https://github.com/chenshi3/DriveWAM"
   },
   "2608.07468": {
     "authors": "Zongchuang Zhao, Xin Zhou, Tianyang Xu, Zhengyang Sun, Kaixuan Zhou, Yu Wu, Honglin Li, Dingkang Liang, Xiang Bai",
-    "venue": "CVPR",
-    "source": "https://arxiv.org/abs/2608.07468"
+    "venue": "arXiv 2026 (게재지 미확인)",
+    "source": "https://github.com/H-EmbodVis/SimWAM/"
   },
   "2611.24192": {
     "authors": "Xuerui Fang, Gulimila Kezierbieke, Chen Wangxing, Hui Li",
-    "venue": "CVPR",
-    "source": "https://arxiv.org/abs/2611.24192"
+    "venue": "arXiv 2026 (게재지 미확인)",
+    "source": "https://github.com/FangWD520/TrajWAM"
   },
   "2612.05381": {
     "authors": "Fengcheng Yu, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang, Vitor Campagnolo Guizilini",
-    "venue": "CVPR",
-    "source": "https://arxiv.org/abs/2612.05381"
+    "venue": "arXiv 2026 (게재지 미확인)",
+    "source": "https://ffengc.github.io/CLoSe-WAM/"
   }
 };
 papers.forEach(p => Object.assign(p, bibliography[p.arxiv]));
