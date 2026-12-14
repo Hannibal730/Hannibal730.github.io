@@ -21,7 +21,8 @@
     .count { border-radius:20px; padding:0 7px; font-size:11px; background:var(--soft); color:var(--muted); }
     .page { max-width:1320px; padding:30px 40px 0; margin:auto; }
     .repo-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:25px; }
-    .repo-heading h1 { font-weight:600; font-size:21px; margin:0; letter-spacing:-.5px; } .repo-heading .icon { color:var(--muted); }
+    .repo-heading h1 { font-weight:600; font-size:21px; margin:0; letter-spacing:-.5px; } .repo-heading .icon { color:#000; }
+    [data-theme="dark"] .repo-heading .icon { color:var(--text); }
     .outline-badge { padding:0 8px; border:1px solid var(--line); border-radius:20px; font-size:11px; color:var(--muted); font-weight:500; }
     .repo-heading .status { margin-left:auto; color:var(--muted); font-size:12px; display:flex; align-items:center; gap:6px; } .dot { width:7px; height:7px; background:var(--green); border-radius:50%; display:inline-block; }
     .layout { display:grid; grid-template-columns:minmax(0,1fr) 255px; gap:30px; align-items:start; }
