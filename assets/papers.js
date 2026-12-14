@@ -24,5 +24,116 @@
       [22,'WAM','CLoSe-WAM','WAM의 자기 교정 및 Covariate Shift 완화',['Closed-loop Training','Recovery','Counterfactual'],2026,'2612.05381']
     ].map(([id,category,title,goal,tags,year,arxiv]) => ({id,category,title,goal,tags,year,arxiv}));
 
-const bibliography = {"2306.16927": {"authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, Hongyang Li", "venue": "IEEE TPAMI", "source": "https://arxiv.org/abs/2306.16927"}, "1011.0686": {"authors": "Stephane Ross, Geoffrey J. Gordon, J. Andrew Bagnell", "venue": "AISTATS 2011", "source": "https://arxiv.org/abs/1011.0686"}, "2008.05711": {"authors": "Jonah Philion, Sanja Fidler", "venue": "ECCV 2020", "source": "https://arxiv.org/abs/2008.05711"}, "2203.17270": {"authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao Sima, Tong Lu, Qiao Yu, Jifeng Dai", "venue": "ECCV 2022", "source": "https://arxiv.org/abs/2203.17270"}, "2205.15997": {"authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, Andreas Geiger", "venue": "IEEE TPAMI 2023", "source": "https://github.com/autonomousvision/transfuser/blob/2022/README.md"}, "2206.08129": {"authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, Yu Qiao", "venue": "NeurIPS 2022", "source": "https://arxiv.org/abs/2206.08129"}, "2212.10156": {"authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, Hongyang Li", "venue": "CVPR 2023", "source": "https://arxiv.org/abs/2212.10156"}, "2303.12077": {"authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, Xinggang Wang", "venue": "ICCV 2023", "source": "https://arxiv.org/abs/2303.12077"}, "2312.03031": {"authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, Jose M. Alvarez", "venue": "CVPR 2024", "source": "https://arxiv.org/abs/2312.03031"}, "2406.03877": {"authors": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, Junchi Yan", "venue": "NeurIPS 2024 · Datasets and Benchmarks", "source": "https://arxiv.org/abs/2406.03877"}, "1312.6114": {"authors": "Diederik P Kingma, Max Welling", "venue": "ICLR 2014", "source": "https://dblp.org/rec/journals/corr/KingmaW13.html"}, "1803.10122": {"authors": "David Ha, Jürgen Schmidhuber", "venue": "arXiv preprint (게재지 미확인)", "source": "https://arxiv.org/abs/1803.10122"}, "1811.04551": {"authors": "Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, James Davidson", "venue": "ICML 2019", "source": "https://proceedings.mlr.press/v97/hafner19a.html"}, "1912.01603": {"authors": "Danijar Hafner, Timothy Lillicrap, Jimmy Ba, Mohammad Norouzi", "venue": "ICLR 2020", "source": "https://openreview.net/forum?id=S1lOTC4tDS"}, "2210.07729": {"authors": "Anthony Hu, Gianluca Corrado, Nicolas Griffiths, Zak Murez, Corina Gurau, Hudson Yeo, Alex Kendall, Roberto Cipolla, Jamie Shotton", "venue": "NeurIPS 2022", "source": "https://arxiv.org/abs/2210.07729"}, "2311.16038": {"authors": "Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui Zhang, Yueqi Duan, Jiwen Lu", "venue": "ECCV 2024", "source": "https://github.com/wzzheng/OccWorld"}, "2408.14197": {"authors": "Yu Yang, Jianbiao Mei, Yukai Ma, Siliang Du, Wenqing Chen, Yijie Qian, Yuxiang Feng, Yong Liu", "venue": "AAAI 2025", "source": "https://arxiv.org/abs/2408.14197"}, "2409.16663": {"authors": "Alexander Popov, Alperen Degirmenci, David Wehr, Shashank Hegde, Ryan Oldja, Alexey Kamenev, Bertrand Douillard, David Nistér, Urs Muller, Ruchi Bhargava, Stan Birchfield, Nikolai Smolyanskiy", "venue": "ICRA 2025 Workshop · Robots in the Wild", "source": "https://arxiv.org/abs/2409.16663"}, "2605.28544": {"authors": "Chen Shi, Jinrui Xu, Shaoshuai Shi, Kehua Sheng, Bo Zhang, Li Jiang", "venue": "arXiv preprint (게재지 미확인)", "source": "https://arxiv.org/abs/2605.28544"}, "2608.07468": {"authors": "Zongchuang Zhao, Xin Zhou, Tianyang Xu, Zhengyang Sun, Kaixuan Zhou, Yu Wu, Honglin Li, Dingkang Liang, Xiang Bai", "venue": "arXiv preprint (게재지 미확인)", "source": "https://arxiv.org/abs/2608.07468"}, "2611.24192": {"authors": "Xuerui Fang, Gulimila Kezierbieke, Chen Wangxing, Hui Li", "venue": "arXiv preprint (게재지 미확인)", "source": "https://arxiv.org/abs/2611.24192"}, "2612.05381": {"authors": "Fengcheng Yu, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang, Vitor Campagnolo Guizilini", "venue": "arXiv preprint (게재지 미확인)", "source": "https://arxiv.org/abs/2612.05381"}};
+const bibliography = {
+  "2306.16927": {
+    "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, Hongyang Li",
+    "venue": "IEEE TPAMI",
+    "source": "https://arxiv.org/abs/2306.16927"
+  },
+  "1011.0686": {
+    "authors": "Stephane Ross, Geoffrey J. Gordon, J. Andrew Bagnell",
+    "venue": "AISTATS 2011",
+    "source": "https://arxiv.org/abs/1011.0686"
+  },
+  "2008.05711": {
+    "authors": "Jonah Philion, Sanja Fidler",
+    "venue": "ECCV 2020",
+    "source": "https://arxiv.org/abs/2008.05711"
+  },
+  "2203.17270": {
+    "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao Sima, Tong Lu, Qiao Yu, Jifeng Dai",
+    "venue": "ECCV 2022",
+    "source": "https://arxiv.org/abs/2203.17270"
+  },
+  "2205.15997": {
+    "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, Andreas Geiger",
+    "venue": "IEEE TPAMI 2023",
+    "source": "https://github.com/autonomousvision/transfuser/blob/2022/README.md"
+  },
+  "2206.08129": {
+    "authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, Yu Qiao",
+    "venue": "NeurIPS 2022",
+    "source": "https://arxiv.org/abs/2206.08129"
+  },
+  "2212.10156": {
+    "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, Hongyang Li",
+    "venue": "CVPR 2023",
+    "source": "https://arxiv.org/abs/2212.10156"
+  },
+  "2303.12077": {
+    "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, Xinggang Wang",
+    "venue": "ICCV 2023",
+    "source": "https://arxiv.org/abs/2303.12077"
+  },
+  "2312.03031": {
+    "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, Jose M. Alvarez",
+    "venue": "CVPR 2024",
+    "source": "https://arxiv.org/abs/2312.03031"
+  },
+  "2406.03877": {
+    "authors": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, Junchi Yan",
+    "venue": "NeurIPS 2024 · Datasets and Benchmarks",
+    "source": "https://arxiv.org/abs/2406.03877"
+  },
+  "1312.6114": {
+    "authors": "Diederik P Kingma, Max Welling",
+    "venue": "ICLR 2014",
+    "source": "https://dblp.org/rec/journals/corr/KingmaW13.html"
+  },
+  "1803.10122": {
+    "authors": "David Ha, Jürgen Schmidhuber",
+    "venue": "arXiv preprint (게재지 미확인)",
+    "source": "https://arxiv.org/abs/1803.10122"
+  },
+  "1811.04551": {
+    "authors": "Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, James Davidson",
+    "venue": "ICML 2019",
+    "source": "https://proceedings.mlr.press/v97/hafner19a.html"
+  },
+  "1912.01603": {
+    "authors": "Danijar Hafner, Timothy Lillicrap, Jimmy Ba, Mohammad Norouzi",
+    "venue": "ICLR 2020",
+    "source": "https://openreview.net/forum?id=S1lOTC4tDS"
+  },
+  "2210.07729": {
+    "authors": "Anthony Hu, Gianluca Corrado, Nicolas Griffiths, Zak Murez, Corina Gurau, Hudson Yeo, Alex Kendall, Roberto Cipolla, Jamie Shotton",
+    "venue": "NeurIPS 2022",
+    "source": "https://arxiv.org/abs/2210.07729"
+  },
+  "2311.16038": {
+    "authors": "Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui Zhang, Yueqi Duan, Jiwen Lu",
+    "venue": "ECCV 2024",
+    "source": "https://github.com/wzzheng/OccWorld"
+  },
+  "2408.14197": {
+    "authors": "Yu Yang, Jianbiao Mei, Yukai Ma, Siliang Du, Wenqing Chen, Yijie Qian, Yuxiang Feng, Yong Liu",
+    "venue": "AAAI 2025",
+    "source": "https://arxiv.org/abs/2408.14197"
+  },
+  "2409.16663": {
+    "authors": "Alexander Popov, Alperen Degirmenci, David Wehr, Shashank Hegde, Ryan Oldja, Alexey Kamenev, Bertrand Douillard, David Nistér, Urs Muller, Ruchi Bhargava, Stan Birchfield, Nikolai Smolyanskiy",
+    "venue": "ICRA 2025 Workshop · Robots in the Wild",
+    "source": "https://arxiv.org/abs/2409.16663"
+  },
+  "2605.28544": {
+    "authors": "Chen Shi, Jinrui Xu, Shaoshuai Shi, Kehua Sheng, Bo Zhang, Li Jiang",
+    "venue": "CVPR",
+    "source": "https://arxiv.org/abs/2605.28544"
+  },
+  "2608.07468": {
+    "authors": "Zongchuang Zhao, Xin Zhou, Tianyang Xu, Zhengyang Sun, Kaixuan Zhou, Yu Wu, Honglin Li, Dingkang Liang, Xiang Bai",
+    "venue": "CVPR",
+    "source": "https://arxiv.org/abs/2608.07468"
+  },
+  "2611.24192": {
+    "authors": "Xuerui Fang, Gulimila Kezierbieke, Chen Wangxing, Hui Li",
+    "venue": "CVPR",
+    "source": "https://arxiv.org/abs/2611.24192"
+  },
+  "2612.05381": {
+    "authors": "Fengcheng Yu, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang, Vitor Campagnolo Guizilini",
+    "venue": "CVPR",
+    "source": "https://arxiv.org/abs/2612.05381"
+  }
+};
 papers.forEach(p => Object.assign(p, bibliography[p.arxiv]));
