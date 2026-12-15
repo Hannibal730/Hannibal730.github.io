@@ -38,6 +38,10 @@
   .reading-trail span:not(:empty)::before { content:"›"; margin-right:.5em; }
   .reading-trail span:empty { display:none; }
   .note-content :is(h1,h2) { scroll-margin-top:2.5rem; }
+  @media (min-width:761px) {
+    :root { font-size:103.5%; }
+    .note-toc { font-size:0.7875rem; }
+  }
   @media (min-width:900px) {
     .note-reading-layout:has(.note-toc:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) 230px; grid-template-areas:"body toc"; gap:40px; }
     .note-content { grid-area:body; }
