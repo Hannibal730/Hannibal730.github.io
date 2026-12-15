@@ -7,7 +7,7 @@
 <meta content="light dark" name="color-scheme"/>
 <meta content="E2E 자율주행부터 World Models, World Action Models까지. 22편의 논문으로 구성한 자율주행 학습 로드맵." name="description"/>
 <title>E2E Driving Curriculum · Daeseung Choi</title>
-<link href="assets/style.css?v=780b61477a10" rel="stylesheet"/>
+<link href="assets/style.css?v=1076e4fb33b2" rel="stylesheet"/>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -24,7 +24,7 @@
 <header class="topbar">
 <div class="topline">
 <div class="breadcrumb"><a class="owner" href="https://github.com/Hannibal730">Hannibal730</a><span class="slash">/</span><strong>e2e-driving-curriculum</strong></div>
-<div class="top-actions"><a class="btn profile-link" href="https://github.com/Hannibal730"><svg class="icon"><use href="#person"></use></svg>GitHub profile</a><button aria-label="다크 모드로 전환" class="btn icon-btn" id="theme-toggle" title="테마 전환"><svg class="icon"><use href="#moon"></use></svg></button></div>
+<div class="top-actions"><a class="btn profile-link" aria-label="Hannibal730 GitHub 프로필" href="https://github.com/Hannibal730"><svg class="icon desktop-profile-icon" aria-hidden="true"><use href="#person"></use></svg><svg class="mobile-github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg><span class="profile-label">GitHub profile</span></a><button aria-label="다크 모드로 전환" class="btn icon-btn" id="theme-toggle" title="테마 전환"><svg class="icon"><use href="#moon"></use></svg></button></div>
 </div>
 </header>
 <div class="page">
@@ -33,7 +33,7 @@
 <main>
 <section aria-label="학습 단계" class="panel" id="overview">
 <div class="panel-bar">README.md </div>
-<div class="hero"><div class="curriculum-intro" style="margin-bottom: 26px;"><p>End-to-End 자율주행부터 World Model, World Action Model(WAM)까지 체계적으로 학습하기 위한 개인 연구 커리큘럼.</p><p style="margin-top: 14px;">주요 선행연구의 등장 배경, 문제 정의, 아키텍처, 수학적 원리 및 한계점을 분석하고, 논문 간의 기술적 연결 관계를 파악한다.</p><p style="margin-top: 14px;">논문 분석에서 나아가 CARLA 기반 모델 구현과 실험을 통해 연구 가설을 검증하며, 자율주행 분야 대학원 석사 진학을 위한 이론적·실험적 연구 역량을 갖추는 것을 목표로 한다.</p></div><div class="roadmap"><div class="step"><div class="step-num">01<span class="category">E2E</span></div><strong>End-to-End Autonomous Driving</strong><small>주행 정책부터 폐루프 평가까지</small></div><div class="step"><div class="step-num">02<span class="category">WM 기초</span></div><strong>World Model Fundamentals</strong><small>잠재 표현과 동역학 학습</small></div><div class="step"><div class="step-num">03<span class="category">Driving WM</span></div><strong>Driving World Model</strong><small>주행 환경 예측과 계획</small></div><div class="step"><div class="step-num">04<span class="category">WAM</span></div><strong>World Action Model</strong><small>미래 예측과 행동 생성의 결합</small></div></div></div>
+<div class="hero"><div class="curriculum-intro" style="margin-bottom: 26px;"><p>End-to-End 자율주행부터 World Action Model까지 공부하며 읽은 논문을 정리합니다. 각 연구가 다루는 문제와 접근법, 한계를 비교하고, CARLA에서 모델을 구현해 논문을 읽으며 세운 가설을 검증하는 것이 목표입니다.</p></div><div class="roadmap"><div class="step"><div class="step-num">01<span class="category">E2E</span></div><strong>End-to-End Autonomous Driving</strong><small>주행 정책 학습과 폐루프 평가</small></div><div class="step"><div class="step-num">02<span class="category">WM 기초</span></div><strong>World Model Fundamentals</strong><small>잠재 공간에서의 상태 예측</small></div><div class="step"><div class="step-num">03<span class="category">Driving WM</span></div><strong>Driving World Model</strong><small>주행 환경 예측과 경로 계획</small></div><div class="step"><div class="step-num">04<span class="category">WAM</span></div><strong>World Action Model</strong><small>미래 장면과 행동의 공동 학습</small></div></div></div>
 </section>
 <section aria-labelledby="list-title" id="curriculum">
 <div class="section-heading"><svg class="icon"><use href="#book"></use></svg><h2 id="list-title">Reading list</h2></div>
