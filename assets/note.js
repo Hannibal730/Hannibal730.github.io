@@ -98,7 +98,15 @@ if (paper) {
     const link = document.createElement('a');
     link.rel = direction;
     link.href = '../' + neighbor.slug + '/index.html';
-    link.textContent = direction === 'prev' ? '← ' + neighbor.title : neighbor.title + ' →';
+    link.className = 'note-nav-link';
+    const arrow = document.createElement('span');
+    arrow.className = 'note-nav-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('span');
+    title.textContent = neighbor.title;
+    link.append(title);
+    if (direction === 'prev') link.prepend(arrow);
+    else link.append(arrow);
     nav.append(link);
   }
 }

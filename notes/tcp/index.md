@@ -49,7 +49,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 
 *TCP 전체 아키텍처*
 
-#### Shared Encoder → Separate Input Encoders
+#### Separate modality encoders → Shared encoded features
 
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$

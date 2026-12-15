@@ -43,17 +43,20 @@
   .note-toc a[aria-current="location"] { border-left-color:var(--blue); }
   .image-original { display:block; width:fit-content; max-width:100%; margin:auto; cursor:zoom-in; }
   .paper-navigation { display:flex; justify-content:space-between; gap:24px; margin:40px 0; padding-top:16px; border-top:1px solid var(--line); }
-  .paper-navigation a { overflow-wrap:anywhere; }
+  .note-nav-link { display:inline-flex; align-items:center; gap:.6em; min-width:0; font-size:1.125rem; font-weight:700; line-height:1.4; }
+  .note-nav-link > span:not(.note-nav-arrow) { min-width:0; overflow-wrap:anywhere; }
+  .note-nav-arrow { width:.48em; height:.48em; flex:none; border:solid currentColor; border-width:0 0 2px 2px; transform:rotate(45deg); }
+  .note-nav-link[rel="next"] .note-nav-arrow { transform:rotate(225deg); }
   .paper-navigation [rel="next"] { margin-left:auto; text-align:right; }
 </style>
 {% if page.math %}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 {% endif %}
-</head><body><main class="note-page"><a href="../../index.html#curriculum">← Reading list</a><header id="paper-info"></header><div class="note-reading-layout">
+</head><body><main class="note-page"><a class="note-nav-link" href="../../index.html#curriculum"><span class="note-nav-arrow" aria-hidden="true"></span><span>Reading list</span></a><header id="paper-info"></header><div class="note-reading-layout">
   <nav class="note-toc" aria-label="본문 목차" hidden>
     <details><summary>목차</summary><ul></ul></details>
   </nav>
   <article class="note-content">
   <div class="trail-anchor"><div class="reading-trail" hidden><strong></strong><span></span></div></div>
   {{ content }}
-</article></div><nav class="paper-navigation" aria-label="이전 논문과 다음 논문"></nav></main><script src="../../assets/papers.js?v=eedfd9334ef0"></script><script src="../../assets/note.js?v=4da5abdf777b"></script></body></html>
+</article></div><nav class="paper-navigation" aria-label="이전 논문과 다음 논문"></nav></main><script src="../../assets/papers.js?v=eedfd9334ef0"></script><script src="../../assets/note.js?v=c3f797b40513"></script></body></html>
