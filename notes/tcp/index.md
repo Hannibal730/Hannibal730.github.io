@@ -194,14 +194,13 @@ Multi-step Prediction을 수행하려면 미래의 각 시점마다 필요한 �
 그런데 기존의 단순한 이미지 특징 활용 방식으로는 미래 시점마다 서로 다른 이미지 영역을 선택하기 어렵습니다.
 
 TCP는 이 문제를 Trajectory Branch로 해결합니다. Trajectory Branch가 미래 Waypoints를 예측하므로, 차량이 미래에 어느 위치에 있을지에 대한 정보를 얻을 수 있습니다.
-
 TCP는 이러한 미래 경로 정보를 활용하여 Control Branch가 각 미래 시점의 제어 예측에 필요한 이미지 영역에 집중하도록 유도합니다.
 
 이를 위해 Attention Map을 생성합니다. Attention Map은 Image Feature Map의 각 공간 위치에 중요도를 부여하는 가중치 맵입니다. 이를 통해 동일한 현재 이미지에서도 미래 시점마다 서로 다른 시각적 특징을 추출할 수 있습니다.
-
-**① 두 Branch에서 미래 시점의 Hidden State 생성**
-
 Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 해당하는 Hidden State를 생성합니다.
+
+
+① 두 Branch에서 미래 시점의 Hidden State 생성
 
 | Hidden State | 포함하는 정보 | 생성 방법 |
 | --- | --- | --- |
@@ -210,11 +209,11 @@ Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 �
 
 여기서 중요한 점은 Trajectory Branch의 Hidden State가 단순히 Waypoint 좌표 자체는 아니라는 것입니다. 미래 경로를 순차적으로 예측하는 과정에서 생성된 내부 특징 표현입니다.
 
-**② 시점별 Attention Map 생성**
+② 시점별 Attention Map 생성
 
 TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터 추출한 동일한 Feature Map $$F$$를 사용하지만, 두 시점이 각각 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
 
-- **현재 시점 (**$$t=0$$**)**: 실제로 관측한 카메라 이미지, 차량 속도 및 내비게이션 정보가 존재하므로 Measurement Feature $$j_m$$을 기반으로 초기 Attention Map을 생성합니다.
+- 현재 시점 ($$t=0$$): 실제로 관측한 카메라 이미지, 차량 속도 및 내비게이션 정보가 존재하므로 Measurement Feature $$j_m$$을 기반으로 초기 Attention Map을 생성합니다.
     
     현재 카메라 이미지에서 추출한 Feature Map $$F$$를 준비합니다.
     
@@ -260,7 +259,7 @@ TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터
     $$
 
 
-- **미래 시점 (**$$t\geq1$$**)**: 미래 시점의 이미지와 측정 정보를 직접 관측할 수 없으므로, 두 Branch의 GRU를 통해 생성한 Hidden State를 기반으로 Attention Map을 생성합니다.
+- 미래 시점 ($$t\geq1$$): 미래 시점의 이미지와 측정 정보를 직접 관측할 수 없으므로, 두 Branch의 GRU를 통해 생성한 Hidden State를 기반으로 Attention Map을 생성합니다.
     - Trajectory Branch는 미래에 자차가 위치할 가능성이 있는 곳에 관한 정보를 제공합니다.
     - Control Branch는 해당 미래 시점의 환경과 자차 상태에 관한 정보를 제공합니다.
 
@@ -295,9 +294,9 @@ TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터
 
     이렇게 Control Branch는 미래의 각 시점에 필요한 이미지 특징을 추출하기 위해 Trajectory Branch와 협업합니다. 결과적으로 미래의 차량 위치와 관련된 정적인 도로 정보(차선, 도로 경계 등)를 활용하면서 Temporal Module이 제공하는 동적 정보까지 결합할 수 있습니다.
 
-**③ Attention Map을 이용해 이미지 Feature Map 재구성**
+③ Attention Map을 이용해 이미지 Feature Map 재구성
 
-![어텐션을 적용한 이미지 특징](./image-7.png){:width="700"}
+![어텐션을 적용한 이미지 특징](./image-7.png){:width="650"}
 
 *어텐션을 적용한 이미지 특징*
 
@@ -327,7 +326,7 @@ $$
 
 결과적으로 미래 시점의 제어 예측에 중요한 이미지 특징을 추출합니다.
 
-**④ 이미지 특징과 Control Branch Hidden State 결합**
+④ 이미지 특징과 Control Branch Hidden State 결합
 
 Attention을 통해 추출한 이미지 특징만으로는 충분하지 않습니다.
 
@@ -363,7 +362,7 @@ $$
 
 논문에서는 이를 환경과 자차의 정적·동적 정보를 포함하는 Informative Representation Feature라고 설명합니다.
 
-**⑤ 다음 시점의 제어 액션 예측**
+⑤ 다음 시점의 제어 액션 예측
 
 이제 생성된 $$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력합니다.
 
@@ -380,7 +379,7 @@ Policy Head는 모든 미래 시점에서 공유되는 네트워크입니다.
 1. 해당 미래 시점의 제어 액션으로 사용됩니다.
 2. 다음 시점의 상태를 추론하기 위해 Temporal GRU에 다시 입력됩니다.
 
-**⑥ 다음 시점으로 반복**
+⑥ 다음 시점으로 반복
 
 현재 특징 $$j_t^{ctl}$$과 예측 액션 $$a_t$$를 Temporal GRU에 입력하여 다음 Hidden State를 생성합니다.
 
@@ -447,7 +446,7 @@ $$
 | $$L_F$$ | 두 특징 사이의 L2 거리 |
 | $$\lambda_F$$ | Feature Loss의 가중치 |
 
-- **Waypoint Loss (L1 Loss)**
+- Waypoint Loss (L1 Loss)
     
     예측한 Waypoint 좌표와 Expert Waypoint 좌표 사이의 차이를 계산하고, 이를 모든 미래 예측 시점에 대해 합산합니다.
     
@@ -457,7 +456,7 @@ $$
     $$
 
     
-- **Feature Loss (L2 Distance)**
+- Feature Loss (L2 Distance)
     
     Waypoint 좌표뿐만 아니라 모델 내부에서 생성한 특징도 Expert의 특징과 유사하도록 학습합니다.
     
@@ -539,7 +538,7 @@ $$
 
 논문에서는 현재 시점의 Loss와 미래 시점의 Loss를 구분합니다.
 
-- **현재 시점의 Loss**
+- 현재 시점의 Loss
 
 
     $$
@@ -547,7 +546,7 @@ $$
     $$
 
 
-- **미래 시점의 Loss**
+- 미래 시점의 Loss
 
 
     $$
@@ -594,7 +593,7 @@ $$j_t^{ctl}$$은 Temporal GRU와 Trajectory-guided Attention을 통해 구성한
 
 TCP는 경로 및 제어 예측 이외에 두 가지 Auxiliary Task(보조 작업)를 추가합니다.
 
-- **Speed Prediction**
+- Speed Prediction
     
     이미지 특징을 활용하여 현재 자차의 속도를 예측합니다.
     
@@ -607,7 +606,7 @@ L_{speed}=|\hat v-v|
 $$
 
 
-- **Value Prediction**
+- Value Prediction
     
     Expert인 Roach가 추정한 기대 누적 보상(Expected Return)을 예측합니다.
     
@@ -729,7 +728,7 @@ $$
 $$
 
 
-- **비회전 상황 (Trajectory Specialized)**
+- 비회전 상황 (Trajectory Specialized)
 
 
 $$
@@ -737,7 +736,7 @@ a=\alpha a^{ctl}+(1-\alpha)a^{traj}
 $$
 
 
-- **회전 상황 (Control Specialized)**
+- 회전 상황 (Control Specialized)
 
 
 $$
