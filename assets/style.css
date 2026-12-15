@@ -12,7 +12,7 @@
     .topbar { background:var(--canvas); border-bottom:1px solid var(--line); padding:20px 32px 0; }
     .topline { display:flex; align-items:center; gap:14px; }
     .brand { display:grid; place-items:center; width:34px; height:34px; background:var(--text); color:var(--bg); border-radius:10px; font:700 1.125rem ui-monospace,monospace; }
-    .breadcrumb { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:1rem; } .breadcrumb a { color:var(--text); }
+    .breadcrumb { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:1rem; }
     .github-icon { display:block; width:18px; height:18px; fill:currentColor; }
     .top-actions { margin-left:auto; display:flex; gap:8px; }
     .btn { border:1px solid var(--line); background:var(--canvas); color:var(--text); border-radius:6px; padding:5px 12px; display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:0.875rem; font-weight:600; box-shadow:var(--shadow); min-height:32px; }
@@ -28,8 +28,6 @@
     .repo-heading .status { margin-left:auto; color:var(--muted); font-size:0.875rem; display:flex; align-items:center; gap:6px; } .dot { width:7px; height:7px; background:var(--green); border-radius:50%; display:inline-block; }
     .layout { display:grid; grid-template-columns:minmax(0,1fr); gap:30px; align-items:start; }
     .panel { border:1px solid var(--line); border-radius:7px; overflow:hidden; margin-bottom:22px; }
-    .panel-bar { display:flex; align-items:center; gap:8px; background:var(--canvas); border-bottom:1px solid var(--line); padding:6px 17px; font:0.875rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; }
-    .panel-bar .right { margin-left:auto; font:0.8125rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--muted); }
     .hero { padding:30px 30px 28px; }
     .eyebrow { font:0.8125rem ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--green); letter-spacing:1.3px; text-transform:uppercase; }
     .hero h2 { font-size:2.25rem; line-height:1.25; letter-spacing:-1.1px; margin:14px 0 12px; font-weight:650; }
@@ -74,16 +72,19 @@
     @media (max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); gap:22px; } .page { padding:25px 24px 0; } .hero { padding:24px; } .hero h2 { font-size:2rem; } }
     @media (min-width:761px) {
       :root { font-size:115%; }
-      .panel-bar { font-size:calc(0.875rem * 26 / 23); }
       .paper .paper-title h3 { font-size:1.125rem; }
       .paper .bibliography { font-size:calc(0.75rem * 26 / 23); }
       .paper .tag { font-size:calc(0.6875rem * 26 / 23); padding-inline:5px; }
       .paper .category { font-size:0.8125rem; }
-      .roadmap .step-num, .roadmap .category { font-size:calc(0.6875rem * 26 / 23); }
-      .roadmap .step strong { font-size:calc(0.875rem * 26 / 23); }
-      .roadmap .step small { font-size:calc(0.75rem * 26 / 23); }
+      .roadmap .step-num, .roadmap .category { font-size:calc(0.6875rem * 23.4 / 23); }
+      .roadmap .step strong { font-size:calc(0.875rem * 23.4 / 23); }
+      .roadmap .step small { font-size:calc(0.75rem * 23.4 / 23); }
     }
-    @media (max-width:760px) { .topbar { padding:16px 18px 0; } .topline { gap:10px; } .breadcrumb { gap:6px; font-size:0.875rem; } .breadcrumb .owner { font-weight:700; } .top-actions .profile-link { width:34px; padding:6px; } .profile-link .profile-label { display:none; } .page { padding:22px 16px 0; } .layout { grid-template-columns:1fr; } aside { display:grid; grid-template-columns:1fr 1fr; gap:20px; } aside section { margin:0; } aside .about { display:none; } .repo-heading h1 { font-size:1.75rem; } .repo-heading .status { display:none; } .hero h2 { font-size:2rem; } .hero { padding:24px 20px; } .roadmap { grid-template-columns:repeat(2,1fr); row-gap:20px; } .section-heading .hint { display:none; } .nav { gap:22px; } footer { margin-top:20px; } }
+    @media (max-width:760px) {
+      .roadmap .step-num, .roadmap .category { font-size:0.675rem; }
+      .roadmap .step strong { font-size:0.7875rem; }
+      .roadmap .step small { font-size:0.73125rem; }
+      .topbar { padding:16px 18px 0; } .topline { gap:10px; } .breadcrumb { gap:6px; font-size:0.875rem; } .breadcrumb .owner { font-weight:700; } .top-actions .profile-link { width:34px; padding:6px; } .profile-link .profile-label { display:none; } .page { padding:22px 16px 0; } .layout { grid-template-columns:1fr; } aside { display:grid; grid-template-columns:1fr 1fr; gap:20px; } aside section { margin:0; } aside .about { display:none; } .repo-heading h1 { font-size:1.75rem; } .repo-heading .status { display:none; } .hero h2 { font-size:2rem; } .hero { padding:24px 20px; } .roadmap { grid-template-columns:repeat(2,1fr); row-gap:20px; } .section-heading .hint { display:none; } .nav { gap:22px; } footer { margin-top:20px; } }
     @media (max-width:440px) { .paper { padding:15px 12px; gap:8px; grid-template-columns:minmax(0,1fr); } .paper-meta { grid-column:1; flex-direction:row; align-items:center; gap:10px; } .paper-title { gap:6px; } .paper-title h3 { font-size:0.9375rem; } .paper-link { margin-left:auto; } .toolbar { flex-wrap:wrap; } .search { flex-basis:100%; min-height:35px; } aside { grid-template-columns:1fr; } .hero h2 { font-size:1.875rem; } footer { flex-direction:column; gap:5px; } }
   
 .topbar{padding-bottom:20px}.roadmap{margin-top:0;padding-top:0;border:0}.bibliography{font-size:0.8125rem;color:var(--muted);margin:7px 0;line-height:1.8}.note-page{max-width:960px;margin:32px auto;padding:0 24px}.note-content{padding:0;margin:28px 0}.note-content h2{font-size:1.5rem}.note-content p{white-space:pre-wrap}.note-placeholder{color:var(--muted)}
