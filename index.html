@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 
 <html data-theme="light" lang="ko">
@@ -7,7 +10,7 @@
 <meta content="light dark" name="color-scheme"/>
 <meta content="E2E 자율주행부터 World Models, World Action Models까지. 22편의 논문으로 구성한 자율주행 학습 로드맵." name="description"/>
 <title>E2E Driving Curriculum · Daeseung Choi</title>
-<link href="assets/style.css?v=e2dd7ffadc5d" rel="stylesheet"/>
+<link href="assets/style.css?v=a9d2fc65943f" rel="stylesheet"/>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -45,6 +48,17 @@
 </div>
 <footer><span>© <span id="footer-year">2026</span> Daeseung Choi</span></footer>
 </div>
+<template id="note-images">
+{% assign notes = site.pages | where: "layout", "paper-note" %}
+{% for note in notes %}
+  {% assign image_parts = note.content | markdownify | split: '<img ' %}
+  {% if image_parts.size > 1 %}
+    {% assign src = image_parts[1] | split: 'src="' | slice: 1 | first | split: '"' | first %}
+    {% assign slug = note.dir | split: '/' | last %}
+    <span data-note="{{ slug | escape }}" data-src="{{ src }}"></span>
+  {% endif %}
+{% endfor %}
+</template>
 <script src="assets/papers.js?v=4fa295a14d35"></script>
-<script src="assets/app.js?v=7163d0b66150"></script></body>
+<script src="assets/app.js?v=217b880f799f"></script></body>
 </html>

@@ -70,7 +70,11 @@
     footer { display:flex; gap:12px; justify-content:space-between; border-top:1px solid var(--line); padding:23px 0 30px; margin-top:24px; font-size:0.8125rem; color:var(--muted); } footer a { color:var(--muted); }
     @media (min-width:1100px) { aside { position:sticky; top:24px; } }
     @media (max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); gap:22px; } .page { padding:25px 24px 0; } .hero { padding:24px; } .hero h2 { font-size:2rem; } }
+    .paper-thumbnail { display:none; }
     @media (min-width:761px) {
+      .paper:has(.paper-thumbnail) { grid-template-columns:minmax(0,1fr) 112px auto; }
+      .paper-thumbnail { display:block; align-self:center; }
+      .paper-thumbnail img { display:block; width:112px; height:72px; object-fit:contain; }
       :root { font-size:115%; }
       .paper .paper-title h3 { font-size:1.125rem; }
       .paper .bibliography { font-size:calc(0.75rem * 26 / 23); }
