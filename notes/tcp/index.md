@@ -61,7 +61,6 @@ TCP는 서로 다른 모달리티의 입력 데이터를 처리하기 위해 두
 - Encoder
   - Image Encoder: 카메라 이미지 → CNN(ResNet-34) → 이미지 특징 $$F$$
   - Measurement Encoder: 차량 속도와 내비게이션 정보 → MLP → Measurement Feature $$j_m$$
-    - $$j_m$$: 속도와 navigation 정보를 인코딩한 measurement feature
 
 Trajectory Prediction과 Control Prediction은 서로 다른 작업이지만, 차량의 상태, 주변 도로, 장애물, 주행 방향 등 공통으로 필요한 정보가 존재합니다.
 
@@ -69,7 +68,7 @@ Trajectory Prediction과 Control Prediction은 서로 다른 작업이지만, �
 
 ## Trajectory Planning Branch
 
-Trajectory Branch는 미래 차량 경로를 예측합니다.
+Trajectory Branch는 아래 과정을 거쳐 미래 차량 waypoint를 예측합니다.
 
 **입력 특징 구성**
 {: .subsection-label}
