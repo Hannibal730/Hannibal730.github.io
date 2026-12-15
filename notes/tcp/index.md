@@ -195,7 +195,7 @@ TCP는 이러한 미래 경로 정보를 활용하여 Control Branch가 각 미�
 
 이를 위해 **Attention Map**을 생성합니다. Attention Map은 Image Feature Map의 각 공간 위치에 중요도를 부여하는 가중치 맵입니다. 이를 통해 동일한 현재 이미지에서도 미래 시점마다 서로 다른 시각적 특징을 추출할 수 있습니다.
 
-*두 Branch에서 미래 시점의 Hidden State 생성*
+**1. 두 Branch에서 미래 시점의 Hidden State 생성**
 
 Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 해당하는 Hidden State를 생성합니다.
 
@@ -205,6 +205,8 @@ Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 �
 | $$h_t^{ctl}$$ | 미래 시점의 주변 환경 및 자차 상태 변화에 관한 동적 정보 | Control Branch의 Temporal GRU |
 
 여기서 중요한 점은 Trajectory Branch의 Hidden State가 단순히 Waypoint 좌표 자체는 아니라는 것입니다. 미래 경로를 순차적으로 예측하는 과정에서 생성된 내부 특징 표현입니다.
+
+**2. 시점별 Attention Map 생성**
 
 TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
 
@@ -294,7 +296,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
 
 이렇게 Control Branch는 미래의 각 시점에 필요한 이미지 특징을 추출하기 위해 Trajectory Branch와 협업합니다. 결과적으로 미래의 차량 위치와 관련된 정적인 도로 정보(차선, 도로 경계 등)를 활용하면서 Temporal Module이 제공하는 동적 정보까지 결합할 수 있습니다.
 
-*Attention Map을 이용해 이미지 Feature Map 재구성*
+**3. Attention Map을 이용해 이미지 Feature Map 재구성**
 
 ![어텐션을 적용한 이미지 특징](./image-7.png){:width="700"}
 
@@ -326,7 +328,7 @@ $$
 
 결과적으로 미래 시점의 제어 예측에 중요한 이미지 특징을 추출합니다.
 
-*이미지 특징과 Control Branch Hidden State 결합*
+**4. 이미지 특징과 Control Branch Hidden State 결합**
 
 Attention을 통해 추출한 이미지 특징만으로는 충분하지 않습니다.
 
@@ -362,7 +364,7 @@ $$
 
 논문에서는 이를 환경과 자차의 정적·동적 정보를 포함하는 Informative Representation Feature라고 설명합니다.
 
-*다음 시점의 제어 액션 예측*
+**5. 다음 시점의 제어 액션 예측**
 
 이제 생성된 $$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력합니다.
 
@@ -379,7 +381,7 @@ Policy Head는 모든 미래 시점에서 공유되는 네트워크입니다.
 1. 해당 미래 시점의 제어 액션으로 사용됩니다.
 2. 다음 시점의 상태를 추론하기 위해 Temporal GRU에 다시 입력됩니다.
 
-*다음 시점으로 반복*
+**6. 다음 시점으로 반복**
 
 현재 특징 $$j_t^{ctl}$$과 예측 액션 $$a_t$$를 Temporal GRU에 입력하여 다음 Hidden State를 생성합니다.
 
@@ -499,7 +501,7 @@ $$
 | 세 번째 항 | 현재 시점의 Feature Loss |
 | 네 번째 항 | 미래 시점의 Feature Loss |
 
-*Beta Distribution*
+**Beta Distribution**
 
 TCP의 Control Policy Head는 제어 액션을 나타내는 **Beta Distribution의 파라미터를 예측합니다.** Beta Distribution은 0과 1 사이에서 정의되는 연속 확률분포입니다.
 
@@ -519,7 +521,7 @@ $$
 $$
 
 
-*KL Divergence*
+**KL Divergence**
 
 TCP에서는 모델이 예측한 제어 분포와 Expert의 제어 분포를 비교합니다. 학습 과정에서는 이 값이 작아지도록 Control Branch의 파라미터를 최적화합니다.
 
@@ -529,7 +531,7 @@ D_{KL}(\mathrm{Beta}(a_t)|\mathrm{Beta}(\hat a_t))
 $$
 
 
-*현재와 미래의 Control Loss*
+**현재와 미래의 Control Loss**
 
 논문에서는 현재 시점의 Loss와 미래 시점의 Loss를 구분합니다.
 
@@ -565,7 +567,7 @@ TCP에서는 $$K=4$$이므로 각 시점의 상대적인 가중치는 다음과 
 
 현재 시점의 가중치는 개별 미래 시점의 4배입니다. 미래 시점 전체의 가중치 합은 1입니다. 현재 시점의 최종 제어 액션을 해야 하기 때문에 현재 시점에 더 높은 비중을 부여합니다.
 
-*Feature Loss*
+**Feature Loss**
 
 Control Branch도 Trajectory Branch처럼 Expert의 내부 특징을 모방하도록 학습합니다.
 
