@@ -51,20 +51,21 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 
 ## Separate modality encoders → Shared encoded features
 
+TCP는 서로 다른 모달리티의 입력 데이터를 처리하기 위해 두 종류의 Encoder를 사용합니다.
+
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$
     - Speed: 현재 차량 속도 $$v$$
     - Navigation Information $$g$$: 고수준 주행 명령(직진, 좌회전, 우회전 등) 및 목적지 좌표
-- Image Encoder: 카메라 이미지 → CNN(ResNet-34) → 이미지 특징 $$F$$
-- Measurement Encoder: 차량 속도와 내비게이션 정보 → MLP → Measurement Feature $$j_m$$
 
-이렇게 얻은 특징을 두 Branch가 공유합니다. Trajectory Prediction과 Control Prediction은 서로 다른 작업이지만, 차량의 현재 위치, 주변 도로, 장애물, 주행 방향 등 공통으로 필요한 정보를 가지고 있기 때문입니다. 따라서 공통 특징을 공유하면서 두 작업을 함께 학습하는 Multi-task Learning 구조를 사용합니다.
-
-- 주요 기호
+- Encoder
+  - Image Encoder: 카메라 이미지 → CNN(ResNet-34) → 이미지 특징 $$F$$
+  - Measurement Encoder: 차량 속도와 내비게이션 정보 → MLP → Measurement Feature $$j_m$$
     - $$j_m$$: 속도와 navigation 정보를 인코딩한 measurement feature
-    - $$j_{traj}$$: 이미지 특징과 $$j_m$$을 결합해 만든, trajectory branch용 특징입니다. 이 특징을 GRU에 넣어 미래 waypoint를 예측합니다.
-    - $$j^{ctl}_t$$: control branch에서 시점 $$t$$의 제어 예측에 사용하는 특징입니다. 해당 시점의 attention으로 모은 이미지 정보와 제어 branch의 hidden state를 결합해 만듭니다.
 
+Trajectory Prediction과 Control Prediction은 서로 다른 작업이지만, 차량의 상태, 주변 도로, 장애물, 주행 방향 등 공통으로 필요한 정보가 존재합니다.
+
+따라서 TCP는 두 Branch가 인코딩된 특징을 공유하면서 각 작업을 동시에 학습하는 Multi-task Learning(MTL) 구조를 사용합니다.
 
 ## Trajectory Planning Branch
 
@@ -73,7 +74,7 @@ Trajectory Branch는 미래 차량 경로를 예측합니다.
 **입력 특징 구성**
 {: .subsection-label}
 
-Image Encoder에서 추출한 이미지 특징 $$F$$를 Average Pooling하고, Measurement Encoder에서 추출한 측정 특징 $$j_m$$과 결합해 경로 예측용 특징을 만듭니다.
+Image Encoder에서 추출한 이미지 특징 $$F$$를 Average Pooling하고, Measurement Encoder에서 추출한 측정 특징 $$j_m$$과 결합해 미래 waypoint 예측용 특징 $$j_{traj}$$을 만듭니다.
 
 
 $$
@@ -146,8 +147,9 @@ $$
 
 ## Multi-step Control Prediction Branch
 
-기존 Control-based 모델은 현재 시점의 제어값을 예측하는 데 집중합니다. TCP는 이를 개선하기 위해 현재 시점뿐 아니라 미래의 제어값도 함께 예측합니다.
+기존 Control-based 모델은 현재 상태를 기반으로 현재 시점의 제어값만 예측합니다. 그러나 현재의 제어 액션은 미래의 차량 상태와 주변 환경에 영향을 미치므로, 현재 시점만 고려하는 방식에는 한계가 있습니다.
 
+이를 개선하기 위해 TCP는 현재 시점부터 미래의 여러 시점까지 제어값을 예측하는 Multi-step Control Prediction 방식을 사용합니다.
 
 $$
 \pi_{\theta}^{multi}
@@ -155,13 +157,26 @@ $$
 (a_t,a_{t+1},...,a_{t+K})
 $$
 
+- $$a_t$$: 현재 시점의 제어값
 
-여기서 $$a_t$$는 현재 제어값이고, 이후 항들은 미래 시점의 제어값입니다. TCP는 현재 카메라 이미지로부터 이 미래 제어값들을 예측하기 위해 Temporal GRU를 사용합니다. 여기서 GRU는 단순히 과거 정보를 저장하는 역할만 하는 것이 아닙니다.
+- $$a_{t+1},\ldots,a_{t+K}$$: 미래 시점의 제어값
+
+- $$K$$: 미래 예측 단계의 수
+
+하지만 모델에 주어지는 센서 정보는 현재 시점의 정보뿐이므로, 미래 시점의 차량 상태와 주변 환경을 직접 관측할 수 없습니다.
+
+TCP는 이러한 문제를 해결하기 위해 Temporal GRU를 사용합니다. Temporal GRU는 이전 시점의 특징과 예측된 제어 액션을 기반으로 자차와 주변 환경의 상태 변화를 내부 특징 공간에서 순차적으로 추론하는 역할을 수행합니다.
+
+이를 위해 Control Branch는 각 시점의 제어 액션을 예측하고, 그 결과를 바탕으로 다음 시점의 Hidden State를 갱신하는 과정을 반복합니다.
+구체적인 동작 과정은 다음과 같습니다.
+
 
 **현재 시점의 제어 액션 예측**
 {: .subsection-label}
 
-현재 특징 $$j_t^{ctl}$$을 Control branch의 Policy Head (모든 시점에 공유됨)에 입력하여 $$a_t$$를 예측합니다.
+먼저 시점 $$t$$의 제어 예측에 필요한 특징 벡터 $$j_t^{ctl}$$을 사용합니다. 이 특징 벡터는 Attention을 통해 추출한 이미지 특징과 해당 시점의 상태 정보를 결합하여 구성됩니다.
+
+$$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력하여 해당 시점의 제어 액션 $$a_t$$를 예측합니다. Policy Head는 모든 예측 시점에서 공유됩니다.
 
 
 $$
@@ -211,7 +226,9 @@ Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 �
 
 ② 시점별 Attention Map 생성
 
-TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터 추출한 동일한 Feature Map $$F$$를 사용하지만, 두 시점이 각각 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
+TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터 추출한 동일한 Feature Map $$F$$를 사용합니다.
+
+하지만 두 시점이 각각 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
 
 - 현재 시점 ($$t=0$$): 실제로 관측한 카메라 이미지, 차량 속도 및 내비게이션 정보가 존재하므로 Measurement Feature $$j_m$$을 기반으로 초기 Attention Map을 생성합니다.
     
