@@ -3,13 +3,8 @@ layout: paper-note
 math: true
 ---
 
-- [핵심 요약](#summary)
-- [문제 정의](#problem)
-- [방법론](#method)
-- [실험 및 결과](#results)
-- [한계](#limitations)
-
 ## 핵심 요약 {#summary}
+
 ![TCP 개요](./image-1.png)
 
 *TCP 개요*
@@ -31,6 +26,7 @@ math: true
     
 
 ## 문제 정의 {#problem}
+
 **1. 기존 자율주행 E2E 모델의 두 가지 접근 방식**
 
 **좋은 경로를 예측하는 것과 실제 차량을 잘 제어하는 것은 별개의 문제다.**
@@ -56,11 +52,13 @@ math: true
 3. 미래 시점마다 필요한 시각적 정보를 적절히 선택하도록 한다.
 
 ## 방법론 {#method}
+
 ![TCP 전체 아키텍처](./image-4.png)
 
 *TCP 전체 아키텍처*
 
 ### 1. Shared Encoder → Separate Input Encoders
+
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$
     - Speed: 현재 차량 속도 $$v$$
@@ -77,6 +75,7 @@ math: true
 
 
 ### 2. Trajectory Planning Branch
+
 Trajectory Branch는 미래 차량 경로를 예측합니다.
 
 **① 입력 특징 구성**
@@ -153,6 +152,7 @@ $$
 
 
 ### 3. Multi-step Control Prediction Branch
+
 **이 논문에서 가장 중요한 방법론 중 하나입니다.**
 
 기존 Control-based 모델은 현재 시점의 제어값을 예측하는 데 집중합니다. TCP는 이를 개선하기 위해 현재 시점뿐 아니라 미래의 제어값도 함께 예측합니다.
@@ -748,7 +748,9 @@ $$
 
 
 ## 실험 및 결과 {#results}
+
 ### Table 1. State-of-the-art Comparison
+
 | 항목 | 내용 |
 | --- | --- |
 | 실험 목표 | TCP와 기존 자율주행 SOTA 모델의 성능 비교 |
@@ -761,6 +763,7 @@ $$
 *표 1. 기존 방식과의 성능 비교*
 
 ### Table 2. Control vs. Trajectory
+
 | 항목 | 내용 |
 | --- | --- |
 | 실험 목표 | Control-based 방식과 Trajectory-based 방식의 장단점 분석 |
@@ -773,6 +776,7 @@ $$
 *표 2. 제어 방식과 경로 방식 비교*
 
 ### Table 3. Component Ablation Study
+
 | 항목 | 내용 |
 | --- | --- |
 | 실험 목표 | TCP를 구성하는 각 핵심 기술의 성능 기여도 검증 |
@@ -785,6 +789,7 @@ $$
 *표 3. 구성 요소별 성능 비교*
 
 ### Table 4. Multi-task Learning vs. Ensemble
+
 | 모델 | 내용 |
 | --- | --- |
 | **Ensemble** | Control-Only와 Trajectory-Only를 별도 모델로 각각 실행한 뒤, 두 모델의 출력을 결합합니다. |
@@ -805,6 +810,7 @@ $$
 *표 4. 멀티태스크 학습과 앙상블 비교*
 
 ### Figure 5. Situation-based Fusion Weight
+
 | 항목 | 내용 |
 | --- | --- |
 | 실험 목표 | Fusion Weight가 Driving Score에 미치는 영향 분석 |
@@ -819,18 +825,19 @@ $$
 *그림 5. 상황별 결합 가중치 비교*
 
 ## 한계 {#limitations}
+
 ### 1. Rule-based Output Fusion의 한계
+
 > A detailed and elaborate situation based fusion scheme is based on rules which may require a large number of experiments and specific prior knowledge. A more general or a learning-based adaptive fusion scheme may be a possible future direction.
 
-
 ### 2. 단일 카메라의 제한된 시야
+
 > The first scenario happens when other vehicles initially outside the ego agent’s front view rushes into the path with a high speed. It causes a delayed collision when an emergent braking fails. It is because of the limited view of our single camera, hence a straightforward future direction is to add multi-view cameras or a LiDAR input to our agent.
 
-
 ### 3. 주변 차량의 미래 경로 예측 부족
+
 > Another kind of failures is that the ego agent fails to predict the possible trajectory of other vehicles, resulting in blocking or collisions. Thus explicitly making trajectory predictions of other vehicles and combining it with our trajectory branch is also an interesting direction to further boost the ability of generalization as demonstrated in LAV [3] and LBW [15].
 
-
 ### 4. 실제 도로 환경 적용의 한계
+
 > Despite such improvement, we fully understand that our work is by no means perfect and still has many challenges when it comes to real-world application. Our model is trained and tested in the simulator, directly deploying it in the real world will lead to possible traffic accidents which may cause negative societal impacts.
->
