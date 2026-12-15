@@ -175,6 +175,16 @@ TCP는 이러한 문제를 해결하기 위해 Temporal GRU를 사용합니다. 
 
 먼저 시점 $$t$$의 제어 예측에 필요한 특징 벡터 $$j_t^{ctl}$$을 사용합니다. 이 특징 벡터는 Attention을 통해 추출한 이미지 특징과 해당 시점의 상태 정보를 결합하여 구성됩니다.
 
+TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다르므로, 특징 벡터를 구성하는 방식에도 차이가 있습니다.
+
+- 현재 시점 ($$t=0$$): Attention을 통해 추출한 이미지 특징과 Measurement Feature를 결합합니다.
+    $$j_0^{ctl}=MLP([F_{att}^{0},j_m])$$
+
+- 미래 시점 ($$t\geq1$$): Attention을 통해 추출한 이미지 특징과 Temporal GRU에서 생성한 Hidden State를 결합합니다.
+    $$j_t^{ctl}=MLP([F_{att}^{t},h_t^{ctl}])$$
+
+Attention Map의 생성 방식과 이를 활용한 특징 벡터 $$j_t^{ctl}$$의 구체적인 구성 과정은 이후 Trajectory-guided Attention에서 자세히 설명합니다.
+
 $$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력하여 해당 시점의 제어 액션 $$a_t$$를 예측합니다. Policy Head는 모든 예측 시점에서 공유됩니다.
 
 
