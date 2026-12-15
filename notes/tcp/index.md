@@ -71,6 +71,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 Trajectory Branch는 미래 차량 경로를 예측합니다.
 
 **입력 특징 구성**
+{: .subsection-label}
 
 Image Encoder에서 추출한 이미지 특징 $$F$$를 Average Pooling하고, Measurement Encoder에서 추출한 측정 특징 $$j_m$$과 결합해 경로 예측용 특징을 만듭니다.
 
@@ -81,6 +82,7 @@ $$
 
 
 **Waypoint GRU에 입력하여 미래 Waypoints 순차적 예측**
+{: .subsection-label}
 
 구성한 특징 $$j^{traj}$$를 Waypoint GRU에 입력합니다.
 
@@ -107,10 +109,9 @@ $$
 
 
 **Waypoints를 PID Controller에 전달하여 제어 액션 벡터 생성**
+{: .subsection-label}
 
-예측한 Waypoints를 바탕으로 연속된 Waypoints 사이의  벡터를 계산합니다.
-
-**$$t=0$$일 때가 현재 시점입니다.**
+예측한 Waypoints를 바탕으로 연속된 Waypoints 사이의  벡터를 계산합니다. $$t=0$$일 때가 현재 시점입니다.
 
 
 $$
@@ -158,6 +159,7 @@ $$
 여기서 $$a_t$$는 현재 제어값이고, 이후 항들은 미래 시점의 제어값입니다. TCP는 현재 카메라 이미지로부터 이 미래 제어값들을 예측하기 위해 Temporal GRU를 사용합니다. 여기서 GRU는 단순히 과거 정보를 저장하는 역할만 하는 것이 아닙니다.
 
 **현재 시점의 제어 액션 예측**
+{: .subsection-label}
 
 현재 특징 $$j_t^{ctl}$$을 Control branch의 Policy Head (모든 시점에 공유됨)에 입력하여 $$a_t$$를 예측합니다.
 
@@ -168,6 +170,7 @@ $$
 
 
 **Temporal GRU로 다음 Hidden State 갱신**
+{: .subsection-label}
 
 현재 특징과 예측 액션을 GRU에 입력하여 다음 시점의 Hidden State를 갱신합니다.
 
@@ -178,6 +181,7 @@ $$
 
 
 **Trajectory-guided Attention 수행**
+{: .subsection-label}
 
 Multi-step Prediction을 수행하려면 미래의 각 시점마다 필요한 시각적 정보가 달라야 합니다.
 
@@ -193,9 +197,9 @@ TCP는 이 문제를 Trajectory Branch로 해결합니다. Trajectory Branch가 
 
 TCP는 이러한 미래 경로 정보를 활용하여 Control Branch가 각 미래 시점의 제어 예측에 필요한 이미지 영역에 집중하도록 유도합니다.
 
-이를 위해 **Attention Map**을 생성합니다. Attention Map은 Image Feature Map의 각 공간 위치에 중요도를 부여하는 가중치 맵입니다. 이를 통해 동일한 현재 이미지에서도 미래 시점마다 서로 다른 시각적 특징을 추출할 수 있습니다.
+이를 위해 Attention Map을 생성합니다. Attention Map은 Image Feature Map의 각 공간 위치에 중요도를 부여하는 가중치 맵입니다. 이를 통해 동일한 현재 이미지에서도 미래 시점마다 서로 다른 시각적 특징을 추출할 수 있습니다.
 
-**1. 두 Branch에서 미래 시점의 Hidden State 생성**
+**① 두 Branch에서 미래 시점의 Hidden State 생성**
 
 Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 해당하는 Hidden State를 생성합니다.
 
@@ -206,24 +210,17 @@ Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 �
 
 여기서 중요한 점은 Trajectory Branch의 Hidden State가 단순히 Waypoint 좌표 자체는 아니라는 것입니다. 미래 경로를 순차적으로 예측하는 과정에서 생성된 내부 특징 표현입니다.
 
-**2. 시점별 Attention Map 생성**
+**② 시점별 Attention Map 생성**
 
-TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
+TCP는 현재 시점과 미래 시점 모두 현재 카메라 이미지로부터 추출한 동일한 Feature Map $$F$$를 사용하지만, 두 시점이 각각 활용할 수 있는 정보가 다르기 때문에 Control Branch의 Attention Map을 서로 다른 방식으로 생성합니다.
 
 - **현재 시점 (**$$t=0$$**)**: 실제로 관측한 카메라 이미지, 차량 속도 및 내비게이션 정보가 존재하므로 Measurement Feature $$j_m$$을 기반으로 초기 Attention Map을 생성합니다.
-- **미래 시점 (**$$t\geq1$$**)**: 미래 시점의 이미지와 측정 정보를 직접 관측할 수 없으므로, 두 Branch의 GRU를 통해 생성한 Hidden State를 기반으로 Attention Map을 생성합니다.
-    - Trajectory Branch는 미래에 자차가 위치할 가능성이 있는 곳에 관한 정보를 제공합니다.
-    - Control Branch는 해당 미래 시점의 환경과 자차 상태에 관한 정보를 제공합니다.
-
-두 경우 모두 현재 카메라 이미지로부터 추출한 동일한 Feature Map $$F$$를 사용하지만, Attention Map을 생성하기 위해 사용하는 정보가 다릅니다.
-
-- **현재 시점 (**$$t=0$$**)의 처리 과정**
     
-    ① 현재 카메라 이미지에서 추출한 Feature Map $$F$$를 준비합니다.
+    현재 카메라 이미지에서 추출한 Feature Map $$F$$를 준비합니다.
     
-    ② Measurement Encoder에서 차량 속도와 내비게이션 정보를 인코딩하여 Measurement Feature $$j_m$$을 생성합니다.
+    Measurement Encoder에서 차량 속도와 내비게이션 정보를 인코딩하여 Measurement Feature $$j_m$$을 생성합니다.
     
-    ③ Measurement Feature를 기반으로 초기 Attention Map을 생성합니다.
+    Measurement Feature를 기반으로 초기 Attention Map을 생성합니다.
     
 
     $$
@@ -231,7 +228,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
     $$
 
     
-    ④ Attention Map을 이미지 Feature Map에 적용하여 현재 제어 예측에 필요한 이미지 특징을 추출합니다.
+    Attention Map을 이미지 Feature Map에 적용하여 현재 제어 예측에 필요한 이미지 특징을 추출합니다.
     
 
     $$
@@ -247,7 +244,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
     $$
 
     
-    ⑤ 초기 제어 특징을 Policy Head에 입력하여 현재 시점의 제어 액션을 예측합니다.
+    초기 제어 특징을 Policy Head에 입력하여 현재 시점의 제어 액션을 예측합니다.
     
 
     $$
@@ -255,16 +252,18 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
     $$
 
     
-    ⑥ 초기 제어 특징과 예측한 제어 액션을 Temporal GRU에 입력하여 첫 번째 미래 시점의 Hidden State를 생성합니다.
+    초기 제어 특징과 예측한 제어 액션을 Temporal GRU에 입력하여 첫 번째 미래 시점의 Hidden State를 생성합니다.
     
 
     $$
     h_1^{ctl}=GRU([j_0^{ctl},a_0],h_0^{ctl})
     $$
 
-    
-- **미래 시점 (**$$t\geq1$$**)의 처리 과정**
-    
+
+- **미래 시점 (**$$t\geq1$$**)**: 미래 시점의 이미지와 측정 정보를 직접 관측할 수 없으므로, 두 Branch의 GRU를 통해 생성한 Hidden State를 기반으로 Attention Map을 생성합니다.
+    - Trajectory Branch는 미래에 자차가 위치할 가능성이 있는 곳에 관한 정보를 제공합니다.
+    - Control Branch는 해당 미래 시점의 환경과 자차 상태에 관한 정보를 제공합니다.
+
     첫 번째 미래 시점부터는 Control Branch의 Temporal GRU에서 생성한 Hidden State와 Trajectory Branch의 Waypoint GRU에서 생성한 Hidden State를 함께 활용할 수 있습니다.
     
     따라서 두 Hidden State를 결합하여 미래 시점에 대응하는 Attention Map $$w_t$$를 생성합니다.
@@ -284,19 +283,19 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
     여기서 $$H,W$$는 Image Encoder가 추출한 이미지 Feature Map의 공간적 크기입니다. 즉, Attention Map은 이미지의 각 공간 위치에 얼마만큼의 중요도를 부여할지 나타내는 가중치 맵입니다.
     
 
-![시점별 어텐션 예시 1](./image-5.png){:width="840"}
+    ![시점별 어텐션 예시 1](./image-5.png){:width="840"}
 
-*시점별 어텐션 예시 1*
+    *시점별 어텐션 예시 1*
 
-![시점별 어텐션 예시 2](./image-6.png){:width="840"}
+    ![시점별 어텐션 예시 2](./image-6.png){:width="840"}
 
-*시점별 어텐션 예시 2*
+    *시점별 어텐션 예시 2*
 
-각 시점의 Attention Map이 서로 다른 영역에 집중하는 것을 확인할 수 있습니다.
+    각 시점의 Attention Map이 서로 다른 영역에 집중하는 것을 확인할 수 있습니다.
 
-이렇게 Control Branch는 미래의 각 시점에 필요한 이미지 특징을 추출하기 위해 Trajectory Branch와 협업합니다. 결과적으로 미래의 차량 위치와 관련된 정적인 도로 정보(차선, 도로 경계 등)를 활용하면서 Temporal Module이 제공하는 동적 정보까지 결합할 수 있습니다.
+    이렇게 Control Branch는 미래의 각 시점에 필요한 이미지 특징을 추출하기 위해 Trajectory Branch와 협업합니다. 결과적으로 미래의 차량 위치와 관련된 정적인 도로 정보(차선, 도로 경계 등)를 활용하면서 Temporal Module이 제공하는 동적 정보까지 결합할 수 있습니다.
 
-**3. Attention Map을 이용해 이미지 Feature Map 재구성**
+**③ Attention Map을 이용해 이미지 Feature Map 재구성**
 
 ![어텐션을 적용한 이미지 특징](./image-7.png){:width="700"}
 
@@ -304,7 +303,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
 
 이제 생성된 Attention Map을 Image Encoder의 출력인 $$F$$에 적용합니다.
 
-여기서 중요한 점은 새로운 미래 카메라 이미지를 사용하는 것이 아니라, **현재 시점에 입력받았던 이미지의 Feature Map을 다시 활용한다는 것**입니다.
+여기서 중요한 점은 새로운 미래 카메라 이미지를 사용하는 것이 아니라, 현재 시점에 입력받았던 이미지의 Feature Map을 다시 활용한다는 것입니다.
 
 먼저 Attention Map에 Softmax를 적용하여 공간 위치별 가중치를 정규화합니다.
 
@@ -328,7 +327,7 @@ $$
 
 결과적으로 미래 시점의 제어 예측에 중요한 이미지 특징을 추출합니다.
 
-**4. 이미지 특징과 Control Branch Hidden State 결합**
+**④ 이미지 특징과 Control Branch Hidden State 결합**
 
 Attention을 통해 추출한 이미지 특징만으로는 충분하지 않습니다.
 
@@ -364,7 +363,7 @@ $$
 
 논문에서는 이를 환경과 자차의 정적·동적 정보를 포함하는 Informative Representation Feature라고 설명합니다.
 
-**5. 다음 시점의 제어 액션 예측**
+**⑤ 다음 시점의 제어 액션 예측**
 
 이제 생성된 $$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력합니다.
 
@@ -381,7 +380,7 @@ Policy Head는 모든 미래 시점에서 공유되는 네트워크입니다.
 1. 해당 미래 시점의 제어 액션으로 사용됩니다.
 2. 다음 시점의 상태를 추론하기 위해 Temporal GRU에 다시 입력됩니다.
 
-**6. 다음 시점으로 반복**
+**⑥ 다음 시점으로 반복**
 
 현재 특징 $$j_t^{ctl}$$과 예측 액션 $$a_t$$를 Temporal GRU에 입력하여 다음 Hidden State를 생성합니다.
 
@@ -425,6 +424,7 @@ $$
 
 
 **Trajectory Planning Loss $$L_{traj}$$**
+{: .subsection-label}
 
 Trajectory Branch에서는 다음 두 가지를 학습합니다.
 
@@ -476,12 +476,13 @@ TCP는 이러한 정보를 직접 입력받지 않더라도 Expert의 내부 특
 
 
 **Control Prediction Loss $$L_{ctl}$$**
+{: .subsection-label}
 
 Control Branch에서는 현재 시점과 미래 시점의 제어 액션을 모두 학습합니다.
 
 Trajectory Loss와 달리, Control Prediction Loss에서는 액션값을 단순한 L1 또는 L2 Loss로 비교하지 않습니다.
 
-**제어 액션을 Beta Distribution으로 모델링하고, Expert의 분포와 모델이 예측한 분포 사이의 KL Divergence를 계산합니다.**
+제어 액션을 Beta Distribution으로 모델링하고, Expert의 분포와 모델이 예측한 분포 사이의 KL Divergence를 계산합니다.
 
 
 $$
@@ -502,8 +503,9 @@ $$
 | 네 번째 항 | 미래 시점의 Feature Loss |
 
 **Beta Distribution**
+{: .subsection-label}
 
-TCP의 Control Policy Head는 제어 액션을 나타내는 **Beta Distribution의 파라미터를 예측합니다.** Beta Distribution은 0과 1 사이에서 정의되는 연속 확률분포입니다.
+TCP의 Control Policy Head는 제어 액션을 나타내는 Beta Distribution의 파라미터를 예측합니다. Beta Distribution은 0과 1 사이에서 정의되는 연속 확률분포입니다.
 
 제어값을 확률분포로 표현하면 특정 액션값 하나뿐만 아니라 액션의 확률적 특성도 표현할 수 있습니다.
 
@@ -522,6 +524,7 @@ $$
 
 
 **KL Divergence**
+{: .subsection-label}
 
 TCP에서는 모델이 예측한 제어 분포와 Expert의 제어 분포를 비교합니다. 학습 과정에서는 이 값이 작아지도록 Control Branch의 파라미터를 최적화합니다.
 
@@ -532,28 +535,29 @@ $$
 
 
 **현재와 미래의 Control Loss**
+{: .subsection-label}
 
 논문에서는 현재 시점의 Loss와 미래 시점의 Loss를 구분합니다.
 
-**현재 시점의 Loss**
+- **현재 시점의 Loss**
 
 
-$$
-D_{KL}(\mathrm{Beta}(a_0)|\mathrm{Beta}(\hat a_0))
-$$
+    $$
+    D_{KL}(\mathrm{Beta}(a_0)|\mathrm{Beta}(\hat a_0))
+    $$
 
 
-**미래 시점의 Loss**
+- **미래 시점의 Loss**
 
 
-$$
-\frac{1}{K}\sum_{t=1}^{K}D_{KL}(\mathrm{Beta}(a_t)|\mathrm{Beta}(\hat a_t))
-$$
+    $$
+    \frac{1}{K}\sum_{t=1}^{K}D_{KL}(\mathrm{Beta}(a_t)|\mathrm{Beta}(\hat a_t))
+    $$
 
 
 미래 액션 예측은 현재 제어를 결정할 때 미래 상황을 고려하도록 학습하는 역할을 합니다.
 
-여기서 중요한 점은 미래 시점의 Loss를 단순히 합산하지 않고 **평균을 구한다는 것**입니다.
+여기서 중요한 점은 미래 시점의 Loss를 단순히 합산하지 않고 평균을 구한다는 것입니다.
 
 TCP에서는 $$K=4$$이므로 각 시점의 상대적인 가중치는 다음과 같습니다.
 
@@ -568,6 +572,7 @@ TCP에서는 $$K=4$$이므로 각 시점의 상대적인 가중치는 다음과 
 현재 시점의 가중치는 개별 미래 시점의 4배입니다. 미래 시점 전체의 가중치 합은 1입니다. 현재 시점의 최종 제어 액션을 해야 하기 때문에 현재 시점에 더 높은 비중을 부여합니다.
 
 **Feature Loss**
+{: .subsection-label}
 
 Control Branch도 Trajectory Branch처럼 Expert의 내부 특징을 모방하도록 학습합니다.
 
@@ -585,6 +590,7 @@ $$j_t^{ctl}$$은 Temporal GRU와 Trajectory-guided Attention을 통해 구성한
 
 
 **Auxiliary Loss**
+{: .subsection-label}
 
 TCP는 경로 및 제어 예측 이외에 두 가지 Auxiliary Task(보조 작업)를 추가합니다.
 
@@ -661,6 +667,7 @@ $$
 TCP는 두 Branch의 장점을 활용하기 위해 Situation-based Fusion을 수행합니다.
 
 **주행 상황에 따른 Branch 선택**
+{: .subsection-label}
 
 논문에서는 차량의 회전 여부를 기준으로 어떤 Branch에 더 높은 가중치를 부여할지 결정합니다.
 
@@ -672,6 +679,7 @@ TCP는 두 Branch의 장점을 활용하기 위해 Situation-based Fusion을 수
 이렇게 구분하는 이유는 논문에서 기존 두 방식의 실패 사례를 분석한 결과, Trajectory-based 방식이 회전 상황에서 상대적으로 취약하고 Control-based 방식이 주변 차량과의 충돌에 상대적으로 취약하다는 점을 관찰했기 때문입니다.
 
 **회전 여부 판단**
+{: .subsection-label}
 
 논문 Supplementary Section B에서 제시한 구체적인 판단 기준은 다음과 같습니다.
 
@@ -711,6 +719,7 @@ $$
 즉, 내비게이션 명령이 좌회전이나 우회전인지를 직접 기준으로 사용하는 것이 아니라, 최근 Steering 이력을 기준으로 실제 차량이 회전 중인지를 판단합니다.
 
 **두 Branch의 제어 액션 결합**
+{: .subsection-label}
 
 논문에서는 Fusion Weight인 $$\alpha$$를 정의합니다. 더 적합하다고 판단한 Branch에 $$1-\alpha$$의 가중치를 부여하고, 나머지 Branch에 $$\alpha$$의 가중치를 부여합니다.
 
@@ -782,11 +791,11 @@ $$
 
 | 모델 | 내용 |
 | --- | --- |
-| **Ensemble** | Control-Only와 Trajectory-Only를 별도 모델로 각각 실행한 뒤, 두 모델의 출력을 결합합니다. |
-| **MTL** | trajectory와 control을 한 모델에서 함께 학습하지만, 두 Branch 사이에 TCP식 안내·상호작용은 없습니다. Control Branch는 현재 시점의 제어만 예측합니다. |
-| **TCP-SB** | TCP처럼 trajectory와 multi-step control을 함께 다루지만, 두 Branch가 각각 별도의 인코더를 사용합니다. |
-| **TCP** | 두 Branch가 인코더를 공유하고, trajectory 예측이 미래 시점별 control 예측을 안내합니다. |
-| **TCP-Ens** | TCP와 TCP-SB를 각각 실행한 뒤 결과를 결합한 앙상블입니다. |
+| Ensemble | Control-Only와 Trajectory-Only를 별도 모델로 각각 실행한 뒤, 두 모델의 출력을 결합합니다. |
+| MTL | trajectory와 control을 한 모델에서 함께 학습하지만, 두 Branch 사이에 TCP식 안내·상호작용은 없습니다. Control Branch는 현재 시점의 제어만 예측합니다. |
+| TCP-SB | TCP처럼 trajectory와 multi-step control을 함께 다루지만, 두 Branch가 각각 별도의 인코더를 사용합니다. |
+| TCP | 두 Branch가 인코더를 공유하고, trajectory 예측이 미래 시점별 control 예측을 안내합니다. |
+| TCP-Ens | TCP와 TCP-SB를 각각 실행한 뒤 결과를 결합한 앙상블입니다. |
 
 | 항목 | 내용 |
 | --- | --- |
