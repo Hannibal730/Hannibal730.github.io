@@ -21,7 +21,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 
 ## 문제 정의 {#problem}
 
-### 경로 예측과 직접 제어
+#### 경로 예측과 직접 제어
 
 정확한 경로를 예측해도 차량이 그 경로를 정확히 따라간다는 보장은 없습니다.
 
@@ -37,7 +37,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
     - 미래의 위험 상황을 충분히 고려하지 못할 수 있습니다.
     - 각 시점의 제어값이 독립적으로 예측되면 제어가 불안정하거나 불연속적일 수 있습니다.
 
-### TCP의 학습 목표
+#### TCP의 학습 목표
 
 1. 미래 경로 예측의 장점과 직접 제어의 장점을 결합합니다.
 2. 현재 시점뿐 아니라 미래 시점의 제어값까지 예측합니다.
@@ -49,7 +49,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 
 *TCP 전체 아키텍처*
 
-### 입력 인코딩과 특징 공유
+#### 입력 인코딩과 특징 공유
 
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$
@@ -66,11 +66,11 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
     - $$j^{ctl}_t$$: control branch에서 시점 $$t$$의 제어 예측에 사용하는 특징입니다. 해당 시점의 attention으로 모은 이미지 정보와 제어 branch의 hidden state를 결합해 만듭니다.
 
 
-### 경로 예측 분기
+#### 경로 예측 분기
 
 Trajectory Branch는 미래 차량 경로를 예측합니다.
 
-#### 입력 특징 구성
+**입력 특징 구성**
 
 Image Encoder에서 추출한 이미지 특징 $$F$$를 Average Pooling하고, Measurement Encoder에서 추출한 측정 특징 $$j_m$$과 결합해 경로 예측용 특징을 만듭니다.
 
@@ -80,7 +80,7 @@ j^{traj}=[AvgPool(F),j_m]
 $$
 
 
-#### Waypoint GRU에 입력하여 미래 Waypoints 순차적 예측
+**Waypoint GRU에 입력하여 미래 Waypoints 순차적 예측**
 
 구성한 특징 $$j^{traj}$$를 Waypoint GRU에 입력합니다.
 
@@ -106,7 +106,7 @@ h_1^{traj},h_2^{traj},\ldots,h_K^{traj}
 $$
 
 
-#### Waypoints를 PID Controller에 전달하여 제어 액션 벡터 생성
+**Waypoints를 PID Controller에 전달하여 제어 액션 벡터 생성**
 
 예측한 Waypoints를 바탕으로 연속된 Waypoints 사이의  벡터를 계산합니다.
 
@@ -143,7 +143,7 @@ $$
     
 
 
-### 다단계 제어 예측 분기
+#### 다단계 제어 예측 분기
 
 기존 Control-based 모델은 현재 시점의 제어값을 예측하는 데 집중합니다. TCP는 이를 개선하기 위해 현재 시점뿐 아니라 미래의 제어값도 함께 예측합니다.
 
@@ -157,7 +157,7 @@ $$
 
 여기서 $$a_t$$는 현재 제어값이고, 이후 항들은 미래 시점의 제어값입니다. TCP는 현재 카메라 이미지로부터 이 미래 제어값들을 예측하기 위해 Temporal GRU를 사용합니다. 여기서 GRU는 단순히 과거 정보를 저장하는 역할만 하는 것이 아닙니다.
 
-#### 현재 시점의 제어 액션 예측
+**현재 시점의 제어 액션 예측**
 
 현재 특징 $$j_t^{ctl}$$을 Control branch의 Policy Head (모든 시점에 공유됨)에 입력하여 $$a_t$$를 예측합니다.
 
@@ -167,7 +167,7 @@ j_t^{ctl} \rightarrow Policy\ Head \rightarrow a_t
 $$
 
 
-#### Temporal GRU로 다음 Hidden State 갱신
+**Temporal GRU로 다음 Hidden State 갱신**
 
 현재 특징과 예측 액션을 GRU에 입력하여 다음 시점의 Hidden State를 갱신합니다.
 
@@ -177,7 +177,7 @@ $$
 $$
 
 
-#### Trajectory-guided Attention 수행
+**Trajectory-guided Attention 수행**
 
 Multi-step Prediction을 수행하려면 미래의 각 시점마다 필요한 시각적 정보가 달라야 합니다.
 
@@ -195,7 +195,7 @@ TCP는 이러한 미래 경로 정보를 활용하여 Control Branch가 각 미�
 
 이를 위해 **Attention Map**을 생성합니다. Attention Map은 Image Feature Map의 각 공간 위치에 중요도를 부여하는 가중치 맵입니다. 이를 통해 동일한 현재 이미지에서도 미래 시점마다 서로 다른 시각적 특징을 추출할 수 있습니다.
 
-##### 두 Branch에서 미래 시점의 Hidden State 생성
+*두 Branch에서 미래 시점의 Hidden State 생성*
 
 Attention Map을 생성하기 위해 먼저 각 Branch에서 미래 시점에 해당하는 Hidden State를 생성합니다.
 
@@ -294,7 +294,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
 
 이렇게 Control Branch는 미래의 각 시점에 필요한 이미지 특징을 추출하기 위해 Trajectory Branch와 협업합니다. 결과적으로 미래의 차량 위치와 관련된 정적인 도로 정보(차선, 도로 경계 등)를 활용하면서 Temporal Module이 제공하는 동적 정보까지 결합할 수 있습니다.
 
-##### Attention Map을 이용해 이미지 Feature Map 재구성
+*Attention Map을 이용해 이미지 Feature Map 재구성*
 
 ![어텐션을 적용한 이미지 특징](./image-7.png){:width="840"}
 
@@ -326,7 +326,7 @@ $$
 
 결과적으로 미래 시점의 제어 예측에 중요한 이미지 특징을 추출합니다.
 
-##### 이미지 특징과 Control Branch Hidden State 결합
+*이미지 특징과 Control Branch Hidden State 결합*
 
 Attention을 통해 추출한 이미지 특징만으로는 충분하지 않습니다.
 
@@ -362,7 +362,7 @@ $$
 
 논문에서는 이를 환경과 자차의 정적·동적 정보를 포함하는 Informative Representation Feature라고 설명합니다.
 
-##### 다음 시점의 제어 액션 예측
+*다음 시점의 제어 액션 예측*
 
 이제 생성된 $$j_t^{ctl}$$을 Control Branch의 Policy Head에 입력합니다.
 
@@ -379,7 +379,7 @@ Policy Head는 모든 미래 시점에서 공유되는 네트워크입니다.
 1. 해당 미래 시점의 제어 액션으로 사용됩니다.
 2. 다음 시점의 상태를 추론하기 위해 Temporal GRU에 다시 입력됩니다.
 
-##### 다음 시점으로 반복
+*다음 시점으로 반복*
 
 현재 특징 $$j_t^{ctl}$$과 예측 액션 $$a_t$$를 Temporal GRU에 입력하여 다음 Hidden State를 생성합니다.
 
@@ -402,7 +402,7 @@ $$
 이 과정을 반복하여 미래 각 시점의 이미지 특징과 제어 액션을 순차적으로 예측합니다. 다만 이 과정은 실제 CARLA 환경을 직접 시뮬레이션하는 것은 아닙니다. GRU의 잠재 특징을 이용해 환경과 차량의 동적 변화를 암묵적으로 모델링하는 것입니다.
 
 
-### 손실 함수
+#### 손실 함수
 
 TCP는 Trajectory Branch와 Control Branch를 동시에 학습하는 Multi-task Learning 구조이므로, 두 Branch에 대한 Loss를 각각 정의하고 이를 결합하여 전체 모델을 학습합니다.
 
@@ -422,7 +422,7 @@ L=\lambda_{traj}L_{traj}+\lambda_{ctl}L_{ctl}+\lambda_{aux}L_{aux}
 $$
 
 
-#### Trajectory Planning Loss $$L_{traj}$$
+**Trajectory Planning Loss $$L_{traj}$$**
 
 Trajectory Branch에서는 다음 두 가지를 학습합니다.
 
@@ -473,7 +473,7 @@ TCP는 이러한 정보를 직접 입력받지 않더라도 Expert의 내부 특
 즉, Trajectory Branch는 Expert의 최종 경로뿐만 아니라 경로를 예측하는 데 도움이 되는 내부 특징 표현까지 학습합니다.
 
 
-#### Control Prediction Loss $$L_{ctl}$$
+**Control Prediction Loss $$L_{ctl}$$**
 
 Control Branch에서는 현재 시점과 미래 시점의 제어 액션을 모두 학습합니다.
 
@@ -499,7 +499,7 @@ $$
 | 세 번째 항 | 현재 시점의 Feature Loss |
 | 네 번째 항 | 미래 시점의 Feature Loss |
 
-##### Beta Distribution
+*Beta Distribution*
 
 TCP의 Control Policy Head는 제어 액션을 나타내는 **Beta Distribution의 파라미터를 예측합니다.** Beta Distribution은 0과 1 사이에서 정의되는 연속 확률분포입니다.
 
@@ -519,7 +519,7 @@ $$
 $$
 
 
-##### KL Divergence
+*KL Divergence*
 
 TCP에서는 모델이 예측한 제어 분포와 Expert의 제어 분포를 비교합니다. 학습 과정에서는 이 값이 작아지도록 Control Branch의 파라미터를 최적화합니다.
 
@@ -529,7 +529,7 @@ D_{KL}(\mathrm{Beta}(a_t)|\mathrm{Beta}(\hat a_t))
 $$
 
 
-##### 현재와 미래의 Control Loss
+*현재와 미래의 Control Loss*
 
 논문에서는 현재 시점의 Loss와 미래 시점의 Loss를 구분합니다.
 
@@ -565,7 +565,7 @@ TCP에서는 $$K=4$$이므로 각 시점의 상대적인 가중치는 다음과 
 
 현재 시점의 가중치는 개별 미래 시점의 4배입니다. 미래 시점 전체의 가중치 합은 1입니다. 현재 시점의 최종 제어 액션을 해야 하기 때문에 현재 시점에 더 높은 비중을 부여합니다.
 
-##### Feature Loss
+*Feature Loss*
 
 Control Branch도 Trajectory Branch처럼 Expert의 내부 특징을 모방하도록 학습합니다.
 
@@ -582,7 +582,7 @@ $$j_t^{ctl}$$은 Temporal GRU와 Trajectory-guided Attention을 통해 구성한
 이러한 학습을 통해 Temporal GRU가 미래의 환경과 자차 상태에 관한 유용한 정보를 담도록 유도할 수 있습니다. 단, 내부 특징이 실제 환경 상태를 정확하게 복원한다는 것을 보장하는 것은 아닙니다.
 
 
-#### Auxiliary Loss
+**Auxiliary Loss**
 
 TCP는 경로 및 제어 예측 이외에 두 가지 Auxiliary Task(보조 작업)를 추가합니다.
 
@@ -621,7 +621,7 @@ $$
 
 
 
-### 상황별 제어 출력 결합
+#### 상황별 제어 출력 결합
 
 ![상황에 따른 출력 결합](./image-9.png){:width="840"}
 
@@ -658,7 +658,7 @@ $$
 
 TCP는 두 Branch의 장점을 활용하기 위해 Situation-based Fusion을 수행합니다.
 
-#### 주행 상황에 따른 Branch 선택
+**주행 상황에 따른 Branch 선택**
 
 논문에서는 차량의 회전 여부를 기준으로 어떤 Branch에 더 높은 가중치를 부여할지 결정합니다.
 
@@ -669,7 +669,7 @@ TCP는 두 Branch의 장점을 활용하기 위해 Situation-based Fusion을 수
 
 이렇게 구분하는 이유는 논문에서 기존 두 방식의 실패 사례를 분석한 결과, Trajectory-based 방식이 회전 상황에서 상대적으로 취약하고 Control-based 방식이 주변 차량과의 충돌에 상대적으로 취약하다는 점을 관찰했기 때문입니다.
 
-#### 회전 여부 판단
+**회전 여부 판단**
 
 논문 Supplementary Section B에서 제시한 구체적인 판단 기준은 다음과 같습니다.
 
@@ -708,7 +708,7 @@ $$
 
 즉, 내비게이션 명령이 좌회전이나 우회전인지를 직접 기준으로 사용하는 것이 아니라, 최근 Steering 이력을 기준으로 실제 차량이 회전 중인지를 판단합니다.
 
-#### 두 Branch의 제어 액션 결합
+**두 Branch의 제어 액션 결합**
 
 논문에서는 Fusion Weight인 $$\alpha$$를 정의합니다. 더 적합하다고 판단한 Branch에 $$1-\alpha$$의 가중치를 부여하고, 나머지 Branch에 $$\alpha$$의 가중치를 부여합니다.
 
@@ -737,7 +737,7 @@ $$
 
 ## 실험 및 결과 {#results}
 
-### 표 1. 기존 방식과의 성능 비교
+#### 표 1. 기존 방식과의 성능 비교
 
 | 항목 | 내용 |
 | --- | --- |
@@ -750,7 +750,7 @@ $$
 
 *표 1. 기존 방식과의 성능 비교*
 
-### 표 2. 제어 방식과 경로 방식 비교
+#### 표 2. 제어 방식과 경로 방식 비교
 
 | 항목 | 내용 |
 | --- | --- |
@@ -763,7 +763,7 @@ $$
 
 *표 2. 제어 방식과 경로 방식 비교*
 
-### 표 3. 구성 요소별 성능 비교
+#### 표 3. 구성 요소별 성능 비교
 
 | 항목 | 내용 |
 | --- | --- |
@@ -776,7 +776,7 @@ $$
 
 *표 3. 구성 요소별 성능 비교*
 
-### 표 4. 멀티태스크 학습과 앙상블 비교
+#### 표 4. 멀티태스크 학습과 앙상블 비교
 
 | 모델 | 내용 |
 | --- | --- |
@@ -797,7 +797,7 @@ $$
 
 *표 4. 멀티태스크 학습과 앙상블 비교*
 
-### 그림 5. 상황별 결합 가중치 비교
+#### 그림 5. 상황별 결합 가중치 비교
 
 | 항목 | 내용 |
 | --- | --- |
@@ -814,18 +814,18 @@ $$
 
 ## 한계 {#limitations}
 
-### Rule-based Output Fusion의 한계
+#### Rule-based Output Fusion의 한계
 
 > A detailed and elaborate situation based fusion scheme is based on rules which may require a large number of experiments and specific prior knowledge. A more general or a learning-based adaptive fusion scheme may be a possible future direction.
 
-### 단일 카메라의 제한된 시야
+#### 단일 카메라의 제한된 시야
 
 > The first scenario happens when other vehicles initially outside the ego agent’s front view rushes into the path with a high speed. It causes a delayed collision when an emergent braking fails. It is because of the limited view of our single camera, hence a straightforward future direction is to add multi-view cameras or a LiDAR input to our agent.
 
-### 주변 차량의 미래 경로 예측 부족
+#### 주변 차량의 미래 경로 예측 부족
 
 > Another kind of failures is that the ego agent fails to predict the possible trajectory of other vehicles, resulting in blocking or collisions. Thus explicitly making trajectory predictions of other vehicles and combining it with our trajectory branch is also an interesting direction to further boost the ability of generalization as demonstrated in LAV [3] and LBW [15].
 
-### 실제 도로 환경 적용의 한계
+#### 실제 도로 환경 적용의 한계
 
 > Despite such improvement, we fully understand that our work is by no means perfect and still has many challenges when it comes to real-world application. Our model is trained and tested in the simulator, directly deploying it in the real world will lead to possible traffic accidents which may cause negative societal impacts.

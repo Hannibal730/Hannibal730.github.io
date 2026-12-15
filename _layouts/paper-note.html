@@ -2,7 +2,7 @@
 <style>
   
   .note-content h2 { margin:40px 0 14px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .note-content h3 { margin:30px 0 10px; font-size:20px; }
+  .note-content h4 { margin:26px 0 8px; font-size:1.05rem; }
   .note-content p { white-space:normal; }
   .note-content li + li { margin-top:6px; }
   .note-content figure { margin:24px 0; }
@@ -15,10 +15,28 @@
   .note-content th { background:var(--canvas); }
   .note-content blockquote { border-left:3px solid var(--line); color:var(--muted); padding-left:16px; margin:16px 0; }
   .note-content p:has(> img) + p > em:only-child { display:block; color:var(--muted); font-size:14px; text-align:center; }
+  .note-page { max-width:1180px; }
+  #paper-info .tags { margin:-4px 0 16px; }
+  .note-toc { margin-top:24px; }
+  .note-toc summary { cursor:pointer; font-weight:600; }
+  .note-toc ul { list-style:none; padding:0; margin:12px 0; }
+  .note-toc li + li { margin-top:8px; }
+  .note-toc .subheading { padding-left:14px; }
+  .note-toc a { overflow-wrap:anywhere; }
+  .note-content { min-width:0; }
+  @media (min-width:900px) {
+    .note-reading-layout:has(.note-toc:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) 230px; grid-template-areas:"body toc"; gap:40px; }
+    .note-content { grid-area:body; }
+    .note-toc { grid-area:toc; position:sticky; top:24px; align-self:start; margin-top:40px; padding-left:18px; border-left:1px solid var(--line); max-height:calc(100vh - 48px); overflow:auto; }
+  }
 </style>
 {% if page.math %}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 {% endif %}
-</head><body><main class="note-page"><a href="../../index.html#curriculum">← Reading list</a><header id="paper-info"></header><article class="note-content">
+</head><body><main class="note-page"><a href="../../index.html#curriculum">← Reading list</a><header id="paper-info"></header><div class="note-reading-layout">
+  <nav class="note-toc" aria-label="본문 목차" hidden>
+    <details><summary>목차</summary><ul></ul></details>
+  </nav>
+  <article class="note-content">
   {{ content }}
-</article></main><script src="../../assets/papers.js?v=17441425ddf9"></script><script src="../../assets/note.js?v=b54d73d16fd5"></script></body></html>
+</article></div></main><script src="../../assets/papers.js?v=17441425ddf9"></script><script src="../../assets/note.js?v=20ace52c663e"></script></body></html>
