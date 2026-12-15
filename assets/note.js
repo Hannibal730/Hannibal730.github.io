@@ -7,7 +7,11 @@ if (paper) {
   document.getElementById('paper-info').innerHTML = `<h1>${escapeText(paper.title)}</h1><div class="tags">${paper.tags.map(tag => `<span class="tag">${escapeText(tag)}</span>`).join('')}<span class="category">${escapeText(paper.category)}</span></div><div class="panel note-metadata"><p class="bibliography">${escapeText(paper.authors)}<br><span>${escapeText(paper.venue)}</span></p><p><a href="https://arxiv.org/abs/${paper.arxiv}" target="_blank" rel="noopener noreferrer">arXiv <svg class="icon external-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H4v17h17v-6"/></svg></a></p></div>`;
 }
 
-const headings = document.querySelectorAll('.note-content h2, .note-content h4');
+const article = document.querySelector('.note-content');
+const preview = article.hasAttribute('data-heading-preview');
+const subsectionHeading = preview ? 'h2' : 'h4';
+const headingSelector = preview ? 'h1, h2' : 'h2, h4';
+const headings = article.querySelectorAll(headingSelector);
 if (headings.length) {
   const toc = document.querySelector('.note-toc');
   const list = toc.querySelector('ul');
@@ -19,7 +23,7 @@ if (headings.length) {
       heading.id = id;
     }
     const item = document.createElement('li');
-    if (heading.tagName === 'H4') item.className = 'subheading';
+    if (heading.matches(subsectionHeading)) item.className = 'subheading';
     const link = document.createElement('a');
     link.href = '#' + encodeURIComponent(heading.id);
     link.textContent = heading.textContent.trim();
@@ -32,11 +36,10 @@ if (headings.length) {
   desktop.addEventListener('change', updateLayout);
   toc.hidden = false;
   const links = list.querySelectorAll('a');
-  const article = document.querySelector('.note-content');
   const trail = article.querySelector('.reading-trail');
   const parentTitle = trail.querySelector('strong');
   const childTitle = trail.querySelector('span');
-  const markers = [...article.querySelectorAll('h2, h4, .subsection-label')].map(element => ({
+  const markers = [...article.querySelectorAll(headingSelector + ', .subsection-label')].map(element => ({
     element,
     title: element.textContent.trim()
   }));
@@ -49,8 +52,8 @@ if (headings.length) {
       for (const {element, title} of markers) {
         const bounds = element.getBoundingClientRect();
         if (bounds.top > edge) break;
-        if (element.matches('h2, h4')) {
-          parent = element.matches('h4') && bounds.bottom <= edge ? title : '';
+        if (element.matches(headingSelector)) {
+          parent = element.matches(subsectionHeading) && bounds.bottom <= edge ? title : '';
           child = '';
         } else {
           child = bounds.bottom <= edge ? title : '';

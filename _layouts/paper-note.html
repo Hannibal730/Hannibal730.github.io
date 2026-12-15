@@ -1,8 +1,10 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>논문 정리</title><link rel="stylesheet" href="../../assets/style.css?v=780b61477a10">
 <style>
   
-  .note-content h2 { margin:40px 0 14px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .note-content h4 { border-inline-start:5px solid var(--blue); padding-inline-start:.6em; margin:26px 0 8px; font-size:1.05rem; }
+  .note-content:not([data-heading-preview]) h2, .note-content[data-heading-preview] h1 { margin:40px 0 14px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .note-content:not([data-heading-preview]) h4, .note-content[data-heading-preview] h2 { border-inline-start:5px solid var(--blue); padding-inline-start:.6em; margin:26px 0 8px; font-size:1.05rem; }
+  .note-content[data-heading-preview] h1 { font-size:1.875rem; }
+  .note-content[data-heading-preview] h2 { font-size:1.375rem; }
   .note-content .subsection-label { margin-block-start:1lh; border-inline-start:2px solid var(--muted); padding-inline-start:.6em; }
   .note-content p { white-space:normal; }
   .note-content li + li { margin-top:6px; }
@@ -33,7 +35,7 @@
   .reading-trail span { color:var(--muted); }
   .reading-trail span:not(:empty)::before { content:"›"; margin-right:.5em; }
   .reading-trail span:empty { display:none; }
-  .note-content :is(h2,h4) { scroll-margin-top:2.5rem; }
+  .note-content :is(h1,h2,h4) { scroll-margin-top:2.5rem; }
   @media (min-width:900px) {
     .note-reading-layout:has(.note-toc:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) 230px; grid-template-areas:"body toc"; gap:40px; }
     .note-content { grid-area:body; }
@@ -56,7 +58,7 @@
   <nav class="note-toc" aria-label="본문 목차" hidden>
     <details><summary>목차</summary><ul></ul></details>
   </nav>
-  <article class="note-content">
+  <article class="note-content"{% if page.heading_preview %} data-heading-preview{% endif %}>
   <div class="trail-anchor"><div class="reading-trail" hidden><strong></strong><span></span></div></div>
   {{ content }}
-</article></div><nav class="paper-navigation" aria-label="이전 논문과 다음 논문"></nav></main><script src="../../assets/papers.js?v=eedfd9334ef0"></script><script src="../../assets/note.js?v=c3f797b40513"></script></body></html>
+</article></div><nav class="paper-navigation" aria-label="이전 논문과 다음 논문"></nav></main><script src="../../assets/papers.js?v=eedfd9334ef0"></script><script src="../../assets/note.js?v=1bc816787ec3"></script></body></html>

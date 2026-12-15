@@ -1,9 +1,10 @@
 ---
 layout: paper-note
 math: true
+heading_preview: true
 ---
 
-## 핵심 요약 {#summary}
+# 핵심 요약 {#summary}
 
 ![TCP 개요](./image-1.png){:width="840"}
 
@@ -19,9 +20,9 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 - **control branch** — 현재 시점에는 주행 정보로, 미래 시점에는 두 branch의 hidden state로 attention map을 만듭니다. 각 attention map은 현재 영상에서 해당 시점의 제어에 필요한 영역에 가중치를 부여합니다.
 - **시간에 따른 갱신** — control branch는 가중합한 영상 특징과 현재 단계의 상태로 조향·가속·제동을 예측합니다. Temporal GRU는 제어 특징과 예측한 액션을 받아 다음 단계의 상태를 갱신합니다.
 
-## 문제 정의 {#problem}
+# 문제 정의 {#problem}
 
-#### 경로 예측과 직접 제어
+## 경로 예측과 직접 제어
 
 정확한 경로를 예측해도 차량이 그 경로를 정확히 따라간다는 보장은 없습니다.
 
@@ -37,19 +38,19 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
     - 미래의 위험 상황을 충분히 고려하지 못할 수 있습니다.
     - 각 시점의 제어값이 독립적으로 예측되면 제어가 불안정하거나 불연속적일 수 있습니다.
 
-#### TCP의 학습 목표
+## TCP의 학습 목표
 
 1. 미래 경로 예측의 장점과 직접 제어의 장점을 결합합니다.
 2. 현재 시점뿐 아니라 미래 시점의 제어값까지 예측합니다.
 3. 미래 시점마다 필요한 시각적 정보를 적절히 선택하도록 합니다.
 
-## 방법론 {#method}
+# 방법론 {#method}
 
 ![TCP 전체 아키텍처](./image-4.png){:width="840"}
 
 *TCP 전체 아키텍처*
 
-#### Separate modality encoders → Shared encoded features
+## Separate modality encoders → Shared encoded features
 
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$
@@ -66,7 +67,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
     - $$j^{ctl}_t$$: control branch에서 시점 $$t$$의 제어 예측에 사용하는 특징입니다. 해당 시점의 attention으로 모은 이미지 정보와 제어 branch의 hidden state를 결합해 만듭니다.
 
 
-#### Trajectory Planning Branch
+## Trajectory Planning Branch
 
 Trajectory Branch는 미래 차량 경로를 예측합니다.
 
@@ -144,7 +145,7 @@ $$
     
 
 
-#### Multi-step Control Prediction Branch
+## Multi-step Control Prediction Branch
 
 기존 Control-based 모델은 현재 시점의 제어값을 예측하는 데 집중합니다. TCP는 이를 개선하기 위해 현재 시점뿐 아니라 미래의 제어값도 함께 예측합니다.
 
@@ -402,7 +403,7 @@ $$
 이 과정을 반복하여 미래 각 시점의 이미지 특징과 제어 액션을 순차적으로 예측합니다. 다만 이 과정은 실제 CARLA 환경을 직접 시뮬레이션하는 것은 아닙니다. GRU의 잠재 특징을 이용해 환경과 차량의 동적 변화를 암묵적으로 모델링하는 것입니다.
 
 
-#### Loss Design
+## Loss Design
 
 TCP는 Trajectory Branch와 Control Branch를 동시에 학습하는 Multi-task Learning 구조이므로, 두 Branch에 대한 Loss를 각각 정의하고 이를 결합하여 전체 모델을 학습합니다.
 
@@ -628,7 +629,7 @@ $$
 
 
 
-#### Output Fusion
+## Output Fusion
 
 ![상황에 따른 출력 결합](./image-9.png){:width="400"}
 
@@ -745,9 +746,9 @@ $$
 
 
 
-## 실험 및 결과 {#results}
+# 실험 및 결과 {#results}
 
-#### Table 1. State-of-the-art Comparison
+## Table 1. State-of-the-art Comparison
 
 | 항목 | 내용 |
 | --- | --- |
@@ -760,7 +761,7 @@ $$
 
 *Table 1. State-of-the-art Comparison*
 
-#### Table 2. Control vs. Trajectory
+## Table 2. Control vs. Trajectory
 
 | 항목 | 내용 |
 | --- | --- |
@@ -773,7 +774,7 @@ $$
 
 *Table 2. Control vs. Trajectory*
 
-#### Table 3. Component Ablation Study
+## Table 3. Component Ablation Study
 
 | 항목 | 내용 |
 | --- | --- |
@@ -786,7 +787,7 @@ $$
 
 *Table 3. Component Ablation Study*
 
-#### Table 4. Multi-task Learning vs. Ensemble
+## Table 4. Multi-task Learning vs. Ensemble
 
 | 모델 | 내용 |
 | --- | --- |
@@ -807,7 +808,7 @@ $$
 
 *Table 4. Multi-task Learning vs. Ensemble*
 
-#### Figure 5. Situation-based Fusion Weight
+## Figure 5. Situation-based Fusion Weight
 
 | 항목 | 내용 |
 | --- | --- |
@@ -822,20 +823,20 @@ $$
 
 *Figure 5. Situation-based Fusion Weight*
 
-## 한계 {#limitations}
+# 한계 {#limitations}
 
-#### Rule-based Output Fusion의 한계
+## Rule-based Output Fusion의 한계
 
 > A detailed and elaborate situation based fusion scheme is based on rules which may require a large number of experiments and specific prior knowledge. A more general or a learning-based adaptive fusion scheme may be a possible future direction.
 
-#### 단일 카메라의 제한된 시야
+## 단일 카메라의 제한된 시야
 
 > The first scenario happens when other vehicles initially outside the ego agent’s front view rushes into the path with a high speed. It causes a delayed collision when an emergent braking fails. It is because of the limited view of our single camera, hence a straightforward future direction is to add multi-view cameras or a LiDAR input to our agent.
 
-#### 주변 차량의 미래 경로 예측 부족
+## 주변 차량의 미래 경로 예측 부족
 
 > Another kind of failures is that the ego agent fails to predict the possible trajectory of other vehicles, resulting in blocking or collisions. Thus explicitly making trajectory predictions of other vehicles and combining it with our trajectory branch is also an interesting direction to further boost the ability of generalization as demonstrated in LAV [3] and LBW [15].
 
-#### 실제 도로 환경 적용의 한계
+## 실제 도로 환경 적용의 한계
 
 > Despite such improvement, we fully understand that our work is by no means perfect and still has many challenges when it comes to real-world application. Our model is trained and tested in the simulator, directly deploying it in the real world will lead to possible traffic accidents which may cause negative societal impacts.
