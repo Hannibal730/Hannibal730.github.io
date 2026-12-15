@@ -8,9 +8,8 @@ if (paper) {
 }
 
 const article = document.querySelector('.note-content');
-const preview = article.hasAttribute('data-heading-preview');
-const subsectionHeading = preview ? 'h2' : 'h4';
-const headingSelector = preview ? 'h1, h2' : 'h2, h4';
+const subsectionHeading = 'h2';
+const headingSelector = 'h1, h2';
 const headings = article.querySelectorAll(headingSelector);
 if (headings.length) {
   const toc = document.querySelector('.note-toc');

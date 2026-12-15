@@ -1,7 +1,6 @@
 ---
 layout: paper-note
 math: true
-heading_preview: true
 ---
 
 # 핵심 요약 {#summary}
