@@ -193,12 +193,7 @@ $$
 j_t^{ctl} \rightarrow Policy\ Head \rightarrow a_t
 $$
 
-
-**Temporal GRU로 다음 Hidden State 갱신**
-{: .subsection-label}
-
-현재 특징과 예측 액션을 GRU에 입력하여 다음 시점의 Hidden State를 갱신합니다.
-
+그리고 현재 특징과 예측 액션을 GRU에 입력하여 다음 시점의 Hidden State를 갱신합니다.
 
 $$
 (j_t^{ctl},a_t)\rightarrow GRU \rightarrow h_{t+1}^{ctl}
