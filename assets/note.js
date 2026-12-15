@@ -32,8 +32,38 @@ if (headings.length) {
   desktop.addEventListener('change', updateLayout);
   toc.hidden = false;
   const links = list.querySelectorAll('a');
+  const article = document.querySelector('.note-content');
+  const trail = article.querySelector('.reading-trail');
+  const parentTitle = trail.querySelector('strong');
+  const childTitle = trail.querySelector('span');
+  const markers = [...article.querySelectorAll('h2, h4, .subsection-label')].map(element => ({
+    element,
+    title: element.textContent.trim()
+  }));
+
+  function updateTrail() {
+    const edge = 0;
+    let parent = '';
+    let child = '';
+    if (article.getBoundingClientRect().bottom > edge) {
+      for (const {element, title} of markers) {
+        const bounds = element.getBoundingClientRect();
+        if (bounds.top > edge) break;
+        if (element.matches('h2, h4')) {
+          parent = element.matches('h4') && bounds.bottom <= edge ? title : '';
+          child = '';
+        } else {
+          child = bounds.bottom <= edge ? title : '';
+        }
+      }
+    }
+    if (parentTitle.textContent !== parent) parentTitle.textContent = parent;
+    if (childTitle.textContent !== child) childTitle.textContent = child;
+    trail.hidden = !parent;
+  }
   let active;
   function markSection() {
+    updateTrail();
     let index = 0;
     while (index + 1 < headings.length && headings[index + 1].getBoundingClientRect().top <= 32) index++;
     if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
@@ -45,7 +75,7 @@ if (headings.length) {
   markSection();
   window.addEventListener('scroll', markSection, { passive:true });
   window.addEventListener('resize', markSection);
-  new ResizeObserver(markSection).observe(document.querySelector('.note-content'));
+  new ResizeObserver(markSection).observe(article);
 }
 
 for (const img of document.querySelectorAll('.note-content img')) {
