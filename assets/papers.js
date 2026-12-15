@@ -51,6 +51,7 @@ const bibliography = {
     "source": "https://github.com/autonomousvision/transfuser/blob/2022/README.md"
   },
   "2206.08129": {
+    "hasNotes": true,
     "authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, Yu Qiao",
     "venue": "NeurIPS 2022",
     "source": "https://arxiv.org/abs/2206.08129"

@@ -13,11 +13,11 @@ math: true
 
 *TCP의 경로 예측과 제어 예측*
 
-TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 명령 및 목표 지점)를 각각 인코딩합니다. 경로 예측과 제어 예측은 이 입력 특징을 공유합니다.
+TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 명령 및 목표 지점)를 각각 인코딩합니다. trajectory branch와 control branch는 이 입력 특징을 공유합니다.
 
-- **경로 예측** — Waypoint GRU가 미래 경유점(waypoint)을 순서대로 예측합니다. 각 단계의 은닉 상태에는 해당 시점의 경로 정보가 담깁니다.
-- **제어 예측** — 현재 시점에는 주행 정보로, 미래 시점에는 두 분기의 은닉 상태로 어텐션 맵을 만듭니다. 각 맵은 현재 영상에서 해당 시점의 제어에 필요한 영역에 가중치를 부여합니다.
-- **시간에 따른 갱신** — 제어 분기는 가중합한 영상 특징과 현재 단계의 상태로 조향·가속·제동을 예측합니다. Temporal GRU는 제어 특징과 예측한 액션을 받아 다음 단계의 상태를 갱신합니다.
+- **trajectory branch** — Waypoint GRU가 미래 waypoint를 순서대로 예측합니다. 각 단계의 hidden state에는 해당 시점의 경로 정보가 담깁니다.
+- **control branch** — 현재 시점에는 주행 정보로, 미래 시점에는 두 branch의 hidden state로 attention map을 만듭니다. 각 attention map은 현재 영상에서 해당 시점의 제어에 필요한 영역에 가중치를 부여합니다.
+- **시간에 따른 갱신** — control branch는 가중합한 영상 특징과 현재 단계의 상태로 조향·가속·제동을 예측합니다. Temporal GRU는 제어 특징과 예측한 액션을 받아 다음 단계의 상태를 갱신합니다.
 
 ## 문제 정의 {#problem}
 
@@ -49,7 +49,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
 
 *TCP 전체 아키텍처*
 
-#### 입력 인코딩과 특징 공유
+#### Shared Encoder → Separate Input Encoders
 
 - 입력 데이터
     - Image: 전방 카메라 이미지 $$i$$
@@ -66,7 +66,7 @@ TCP는 전방 카메라 영상과 주행 정보(차량 속도, 내비게이션 �
     - $$j^{ctl}_t$$: control branch에서 시점 $$t$$의 제어 예측에 사용하는 특징입니다. 해당 시점의 attention으로 모은 이미지 정보와 제어 branch의 hidden state를 결합해 만듭니다.
 
 
-#### 경로 예측 분기
+#### Trajectory Planning Branch
 
 Trajectory Branch는 미래 차량 경로를 예측합니다.
 
@@ -143,7 +143,7 @@ $$
     
 
 
-#### 다단계 제어 예측 분기
+#### Multi-step Control Prediction Branch
 
 기존 Control-based 모델은 현재 시점의 제어값을 예측하는 데 집중합니다. TCP는 이를 개선하기 위해 현재 시점뿐 아니라 미래의 제어값도 함께 예측합니다.
 
@@ -296,7 +296,7 @@ TCP는 현재 시점과 미래 시점에서 활용할 수 있는 정보가 다�
 
 *Attention Map을 이용해 이미지 Feature Map 재구성*
 
-![어텐션을 적용한 이미지 특징](./image-7.png){:width="400"}
+![어텐션을 적용한 이미지 특징](./image-7.png){:width="700"}
 
 *어텐션을 적용한 이미지 특징*
 
@@ -402,7 +402,7 @@ $$
 이 과정을 반복하여 미래 각 시점의 이미지 특징과 제어 액션을 순차적으로 예측합니다. 다만 이 과정은 실제 CARLA 환경을 직접 시뮬레이션하는 것은 아닙니다. GRU의 잠재 특징을 이용해 환경과 차량의 동적 변화를 암묵적으로 모델링하는 것입니다.
 
 
-#### 손실 함수
+#### Loss Design
 
 TCP는 Trajectory Branch와 Control Branch를 동시에 학습하는 Multi-task Learning 구조이므로, 두 Branch에 대한 Loss를 각각 정의하고 이를 결합하여 전체 모델을 학습합니다.
 
@@ -621,7 +621,7 @@ $$
 
 
 
-#### 상황별 제어 출력 결합
+#### Output Fusion
 
 ![상황에 따른 출력 결합](./image-9.png){:width="400"}
 
@@ -737,7 +737,7 @@ $$
 
 ## 실험 및 결과 {#results}
 
-#### 표 1. 기존 방식과의 성능 비교
+#### Table 1. State-of-the-art Comparison
 
 | 항목 | 내용 |
 | --- | --- |
@@ -746,11 +746,11 @@ $$
 | 결과 요약 | TCP-Ens 75.137점, TCP 69.714점으로 기존 모델인 LAV(61.846점), Transfuser(61.181점)를 능가 |
 | 인사이트 | 단일 카메라만으로도 다중 카메라와 LiDAR를 사용하는 기존 모델보다 높은 Driving Score를 달성 |
 
-![표 1. 기존 방식과의 성능 비교](./image-10.png){:width="840"}
+![Table 1. State-of-the-art Comparison](./image-10.png){:width="840"}
 
-*표 1. 기존 방식과의 성능 비교*
+*Table 1. State-of-the-art Comparison*
 
-#### 표 2. 제어 방식과 경로 방식 비교
+#### Table 2. Control vs. Trajectory
 
 | 항목 | 내용 |
 | --- | --- |
@@ -759,11 +759,11 @@ $$
 | 결과 요약 | Control-Only는 차량 충돌에 취약하고, Trajectory-Only는 도로 구조물 충돌, 도로 이탈, 주행 정체에 취약 |
 | 인사이트 | 두 방식은 상호 보완적인 특성을 가지므로 결합할 필요가 있음 |
 
-![표 2. 제어 방식과 경로 방식 비교](./image-11.png){:width="840"}
+![Table 2. Control vs. Trajectory](./image-11.png){:width="840"}
 
-*표 2. 제어 방식과 경로 방식 비교*
+*Table 2. Control vs. Trajectory*
 
-#### 표 3. 구성 요소별 성능 비교
+#### Table 3. Component Ablation Study
 
 | 항목 | 내용 |
 | --- | --- |
@@ -772,11 +772,11 @@ $$
 | 결과 요약 | Driving Score가 32.45점에서 57.01점으로 향상 |
 | 인사이트 | Multi-step Control Prediction, Trajectory-guided Attention, Output Fusion 모두 성능 향상에 기여 |
 
-![표 3. 구성 요소별 성능 비교](./image-12.png){:width="400"}
+![Table 3. Component Ablation Study](./image-12.png){:width="400"}
 
-*표 3. 구성 요소별 성능 비교*
+*Table 3. Component Ablation Study*
 
-#### 표 4. 멀티태스크 학습과 앙상블 비교
+#### Table 4. Multi-task Learning vs. Ensemble
 
 | 모델 | 내용 |
 | --- | --- |
@@ -793,11 +793,11 @@ $$
 | 결과 요약 | TCP-Ens가 가장 높은 성능을 달성하지만, TCP는 상대적으로 적은 연산량으로 높은 성능을 달성 |
 | 인사이트 | 독립적인 모델을 결합하는 것보다 특징을 공유하고 Branch 간 상호작용을 수행하는 방식이 효율적 |
 
-![표 4. 멀티태스크 학습과 앙상블 비교](./image-13.png){:width="400"}
+![Table 4. Multi-task Learning vs. Ensemble](./image-13.png){:width="400"}
 
-*표 4. 멀티태스크 학습과 앙상블 비교*
+*Table 4. Multi-task Learning vs. Ensemble*
 
-#### 그림 5. 상황별 결합 가중치 비교
+#### Figure 5. Situation-based Fusion Weight
 
 | 항목 | 내용 |
 | --- | --- |
@@ -808,9 +808,9 @@ $$
 
 다만 역방향 가중치로 결합하는 경우에도 비교적 양호한 성능을 보였습니다. 이는 회전 여부만을 사용하는 상황 판단 기준이 다소 단순하다는 한계를 보여줍니다.
 
-![그림 5. 상황별 결합 가중치 비교](./image-14.png){:width="400"}
+![Figure 5. Situation-based Fusion Weight](./image-14.png){:width="400"}
 
-*그림 5. 상황별 결합 가중치 비교*
+*Figure 5. Situation-based Fusion Weight*
 
 ## 한계 {#limitations}
 

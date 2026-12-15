@@ -1,8 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>논문 정리</title><link rel="stylesheet" href="../../assets/style.css?v=42bc397b0b05">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>논문 정리</title><link rel="stylesheet" href="../../assets/style.css?v=780b61477a10">
 <style>
   
   .note-content h2 { margin:40px 0 14px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .note-content h4 { margin:26px 0 8px; font-size:1.05rem; }
+  .note-content h4 { border-inline-start:3px solid var(--muted); padding-inline-start:.6em; margin:26px 0 8px; font-size:1.05rem; }
   .note-content p { white-space:normal; }
   .note-content li + li { margin-top:6px; }
   .note-content figure { margin:24px 0; }
@@ -14,7 +14,7 @@
   .note-content th, .note-content td { border:1px solid var(--line); padding:8px 12px; text-align:left; }
   .note-content th { background:var(--canvas); }
   .note-content blockquote { border-left:3px solid var(--line); color:var(--muted); padding-left:16px; margin:16px 0; }
-  .note-content p:has(> img) + p > em:only-child { display:block; color:var(--muted); font-size:14px; text-align:center; }
+  .note-content p:has(img) + p > em:only-child { display:block; color:var(--muted); font-size:14px; text-align:center; }
   .note-page { max-width:1180px; }
   #paper-info .tags { margin:-4px 0 16px; }
   .note-toc { margin-top:24px; }
@@ -31,6 +31,12 @@
     .note-content { grid-area:body; }
     .note-toc { grid-area:toc; position:sticky; top:24px; align-self:start; margin-top:40px; padding-left:18px; border-left:1px solid var(--line); max-height:calc(100vh - 48px); overflow:auto; }
   }
+  .note-toc a { display:block; padding-left:8px; border-left:2px solid transparent; }
+  .note-toc a[aria-current="location"] { border-left-color:var(--blue); }
+  .image-original { display:block; width:fit-content; max-width:100%; margin:auto; cursor:zoom-in; }
+  .paper-navigation { display:flex; justify-content:space-between; gap:24px; margin:40px 0; padding-top:16px; border-top:1px solid var(--line); }
+  .paper-navigation a { overflow-wrap:anywhere; }
+  .paper-navigation [rel="next"] { margin-left:auto; text-align:right; }
 </style>
 {% if page.math %}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
@@ -41,4 +47,4 @@
   </nav>
   <article class="note-content">
   {{ content }}
-</article></div></main><script src="../../assets/papers.js?v=17441425ddf9"></script><script src="../../assets/note.js?v=20ace52c663e"></script></body></html>
+</article></div><nav class="paper-navigation" aria-label="이전 논문과 다음 논문"></nav></main><script src="../../assets/papers.js?v=eedfd9334ef0"></script><script src="../../assets/note.js?v=0b1cbfa6943b"></script></body></html>

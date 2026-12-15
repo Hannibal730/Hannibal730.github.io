@@ -31,4 +31,44 @@ if (headings.length) {
   updateLayout();
   desktop.addEventListener('change', updateLayout);
   toc.hidden = false;
+  const links = list.querySelectorAll('a');
+  let active;
+  function markSection() {
+    let index = 0;
+    while (index + 1 < headings.length && headings[index + 1].getBoundingClientRect().top <= 32) index++;
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
+    if (links[index] === active) return;
+    active?.removeAttribute('aria-current');
+    active = links[index];
+    active.setAttribute('aria-current', 'location');
+  }
+  markSection();
+  window.addEventListener('scroll', markSection, { passive:true });
+  window.addEventListener('resize', markSection);
+  new ResizeObserver(markSection).observe(document.querySelector('.note-content'));
+}
+
+for (const img of document.querySelectorAll('.note-content img')) {
+  if (img.closest('a')) continue;
+  const link = document.createElement('a');
+  link.className = 'image-original';
+  link.href = img.currentSrc || img.src;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', (img.alt || '그림') + ' 원본 새 탭에서 열기');
+  img.replaceWith(link);
+  link.append(img);
+}
+
+if (paper) {
+  const index = papers.indexOf(paper);
+  const nav = document.querySelector('.paper-navigation');
+  for (const [direction, neighbor] of [['prev', papers[index - 1]], ['next', papers[index + 1]]]) {
+    if (!neighbor) continue;
+    const link = document.createElement('a');
+    link.rel = direction;
+    link.href = '../' + neighbor.slug + '/index.html';
+    link.textContent = direction === 'prev' ? '← ' + neighbor.title : neighbor.title + ' →';
+    nav.append(link);
+  }
 }
