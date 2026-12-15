@@ -72,9 +72,9 @@
     @media (max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); gap:22px; } .page { padding:25px 24px 0; } .hero { padding:24px; } .hero h2 { font-size:2rem; } }
     .paper-thumbnail { display:none; }
     @media (min-width:761px) {
-      .paper:has(.paper-thumbnail) { grid-template-columns:minmax(0,1fr) 112px auto; }
-      .paper-thumbnail { display:block; align-self:center; }
-      .paper-thumbnail img { display:block; width:112px; height:72px; object-fit:contain; }
+      .paper:has(.paper-thumbnail) { grid-template-columns:minmax(0,1fr) 26% auto; }
+      .paper-thumbnail { display:block; position:relative; align-self:stretch; min-width:0; }
+      .paper-thumbnail img { display:block; position:absolute; inset-block:0; right:0; width:auto; max-width:100%; height:100%; object-fit:cover; }
       :root { font-size:115%; }
       .paper .paper-title h3 { font-size:1.125rem; }
       .paper .bibliography { font-size:calc(0.75rem * 26 / 23); }
