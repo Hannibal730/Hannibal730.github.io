@@ -1,4 +1,7 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>논문 정리</title><link rel="stylesheet" href="../../assets/style.css?v=e2dd7ffadc5d">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }}</title>
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<link rel="stylesheet" href="../../assets/style.css?v=e2dd7ffadc5d">
 <style>
   
   .note-content h1 { margin:40px 0 14px; border-bottom:1px solid var(--line); padding-bottom:6px; }
@@ -60,7 +63,7 @@
 {% if page.math %}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 {% endif %}
-</head><body><main class="note-page"><a class="note-nav-link" href="../../index.html#curriculum"><span class="note-nav-arrow" aria-hidden="true"></span><span>Reading list</span></a><header id="paper-info"></header><div class="note-reading-layout">
+</head><body><main class="note-page"><a class="note-nav-link" href="../../index.html"><span class="note-nav-arrow" aria-hidden="true"></span><span>Reading list</span></a><header id="paper-info"></header><div class="note-reading-layout">
   <nav class="note-toc" aria-label="본문 목차" hidden>
     <details><summary>목차</summary><ul></ul></details>
   </nav>

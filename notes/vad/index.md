@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "VAD"
 ---
 
 # 핵심 요약

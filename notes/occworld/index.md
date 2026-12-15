@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "OccWorld"
 ---
 
 # 핵심 요약

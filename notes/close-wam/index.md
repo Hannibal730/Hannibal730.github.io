@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "CLoSe-WAM"
 ---
 
 # 핵심 요약

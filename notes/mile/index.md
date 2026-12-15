@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "MILE"
 ---
 
 # 핵심 요약

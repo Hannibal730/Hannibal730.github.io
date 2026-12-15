@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "Auto-Encoding Variational Bayes (VAE)"
 ---
 
 # 핵심 요약

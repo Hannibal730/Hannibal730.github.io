@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "UniAD"
 ---
 
 # 핵심 요약

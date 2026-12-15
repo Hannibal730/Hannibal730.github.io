@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "TCP (Trajectory-guided Control Prediction)"
 math: true
 ---
 

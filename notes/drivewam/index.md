@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "DriveWAM"
 ---
 
 # 핵심 요약

@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "SimWAM"
 ---
 
 # 핵심 요약

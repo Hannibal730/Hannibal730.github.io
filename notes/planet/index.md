@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "PlaNet"
 ---
 
 # 핵심 요약

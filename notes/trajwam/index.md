@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "TrajWAM"
 ---
 
 # 핵심 요약

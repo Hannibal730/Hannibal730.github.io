@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "World Models"
 ---
 
 # 핵심 요약

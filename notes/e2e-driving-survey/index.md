@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "End-to-end Autonomous Driving: Challenges and Frontiers"
 ---
 
 # 핵심 요약

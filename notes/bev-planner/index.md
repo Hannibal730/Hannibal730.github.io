@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "BEV-Planner"
 ---
 
 # 핵심 요약

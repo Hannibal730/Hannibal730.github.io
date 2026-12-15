@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "Lift, Splat, Shoot (LSS)"
 ---
 
 # 핵심 요약

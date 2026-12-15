@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "Dreamer"
 ---
 
 # 핵심 요약

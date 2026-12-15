@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "Bench2Drive"
 ---
 
 # 핵심 요약

@@ -1,5 +1,6 @@
 ---
 layout: paper-note
+title: "Mitigating Covariate Shift in Imitation Learning for Autonomous Vehicles Using Latent Space Generative World Models"
 ---
 
 # 핵심 요약
