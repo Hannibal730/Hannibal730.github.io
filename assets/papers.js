@@ -1,28 +1,28 @@
 
     const papers = [
-      [1,'E2E','End-to-end Autonomous Driving: Challenges and Frontiers','자율주행 패러다임 및 연구 동향',['Survey','E2E'],2023,'2306.16927'],
-      [2,'E2E','DAgger','오차 누적 및 Dataset Aggregation',['BC','Imitation Learning','Covariate Shift'],2010,'1011.0686'],
-      [3,'E2E','Lift, Splat, Shoot (LSS)','2D 이미지의 3D 공간 투영',['BEV','Camera Projection'],2020,'2008.05711'],
-      [4,'E2E','BEVFormer','시공간 BEV Feature 생성',['BEV Query','Spatial Cross-Attention','Temporal Self-Attention'],2022,'2203.17270'],
-      [5,'E2E','TransFuser','카메라·LiDAR 융합 및 E2E Planning',['Sensor Fusion','Transformer','Waypoint'],2022,'2205.15997'],
-      [6,'E2E','TCP (Trajectory-guided Control Prediction)','궤적 예측과 직접 제어의 차이 및 결합, Policy Head 설계',['Trajectory','Direct Control','PID','Multi-task Learning','Trajectory-guided Attention'],2022,'2206.08129'],
-      [7,'E2E','UniAD','인지·예측·계획의 통합 학습',['Query','Occupancy','Motion','Planning'],2022,'2212.10156'],
-      [8,'E2E','VAD','벡터 기반 환경 표현과 경량화',['Vectorized Representation','Planning'],2023,'2303.12077'],
-      [9,'E2E','BEV-Planner','기존 E2E 모델 및 평가 방식의 한계',['Ego-status','Open-loop','Shortcut Learning'],2023,'2312.03031'],
-      [10,'E2E','Bench2Drive','데이터 수집 및 폐루프 평가',['CARLA','Closed-loop','Benchmark'],2024,'2406.03877'],
-      [11,'WM 기초','Auto-Encoding Variational Bayes (VAE)','확률적 잠재 공간의 수학적 원리',['Latent Space','KL Divergence','ELBO','Sampling'],2013,'1312.6114'],
-      [12,'WM 기초','World Models','World Model의 기본 아키텍처',['VAE','RNN','Dynamics','Controller'],2018,'1803.10122'],
-      [13,'WM 기초','PlaNet','행동 조건부 확률적 상태 전이',['RSSM','Prior','Posterior','Latent Dynamics'],2018,'1811.04551'],
-      [14,'WM 기초','Dreamer','잠재 공간에서의 가상 경험 및 정책 학습',['Latent Imagination','Actor-Critic','Model-based RL'],2019,'1912.01603'],
-      [15,'Driving WM','MILE','World Model과 모방 학습의 결합',['Model-based IL','Latent Rollout','BEV'],2022,'2210.07729'],
-      [16,'Driving WM','OccWorld','미래 공간 점유 상태와 자차 움직임 예측',['3D Occupancy','World Model'],2023,'2311.16038'],
-      [17,'Driving WM','Drive-OccWorld','행동에 따른 미래 환경 예측 및 Planning',['Action-conditioned Prediction','Occupancy'],2024,'2408.14197'],
-      [18,'Driving WM','Mitigating Covariate Shift in Imitation Learning for Autonomous Vehicles Using Latent Space Generative World Models','가상 잠재 상태를 활용한 정책 및 복구 학습',['Gaussian Sampling','Prior','Posterior','Covariate Shift'],2024,'2409.16663'],
-      [19,'WAM','DriveWAM','미래 영상과 행동의 공동 생성',['Video-Action Joint Generation','Diffusion'],2026,'2605.28544'],
-      [20,'WAM','SimWAM','학습 시 미래 예측 및 추론 시 미래 생성 생략',['Efficient WAM','Video-Action Decoupling'],2026,'2608.07468'],
-      [21,'WAM','TrajWAM','궤적 조건부 미래 환경 학습 및 CARLA 평가',['Trajectory-conditioned Prediction','Future BEV'],2026,'2611.24192'],
-      [22,'WAM','CLoSe-WAM','WAM의 자기 교정 및 Covariate Shift 완화',['Closed-loop Training','Recovery','Counterfactual'],2026,'2612.05381']
-    ].map(([id,category,title,goal,tags,year,arxiv]) => ({id,category,title,goal,tags,year,arxiv}));
+      [1,'E2E','End-to-end Autonomous Driving: Challenges and Frontiers','자율주행 패러다임 및 연구 동향',['Survey','E2E'],2023,'2306.16927','e2e-driving-survey'],
+      [2,'E2E','DAgger','오차 누적 및 Dataset Aggregation',['BC','Imitation Learning','Covariate Shift'],2010,'1011.0686','dagger'],
+      [3,'E2E','Lift, Splat, Shoot (LSS)','2D 이미지의 3D 공간 투영',['BEV','Camera Projection'],2020,'2008.05711','lift-splat-shoot'],
+      [4,'E2E','BEVFormer','시공간 BEV Feature 생성',['BEV Query','Spatial Cross-Attention','Temporal Self-Attention'],2022,'2203.17270','bevformer'],
+      [5,'E2E','TransFuser','카메라·LiDAR 융합 및 E2E Planning',['Sensor Fusion','Transformer','Waypoint'],2022,'2205.15997','transfuser'],
+      [6,'E2E','TCP (Trajectory-guided Control Prediction)','궤적 예측과 직접 제어의 차이 및 결합, Policy Head 설계',['Trajectory','Direct Control','PID','Multi-task Learning','Trajectory-guided Attention'],2022,'2206.08129','tcp'],
+      [7,'E2E','UniAD','인지·예측·계획의 통합 학습',['Query','Occupancy','Motion','Planning'],2022,'2212.10156','uniad'],
+      [8,'E2E','VAD','벡터 기반 환경 표현과 경량화',['Vectorized Representation','Planning'],2023,'2303.12077','vad'],
+      [9,'E2E','BEV-Planner','기존 E2E 모델 및 평가 방식의 한계',['Ego-status','Open-loop','Shortcut Learning'],2023,'2312.03031','bev-planner'],
+      [10,'E2E','Bench2Drive','데이터 수집 및 폐루프 평가',['CARLA','Closed-loop','Benchmark'],2024,'2406.03877','bench2drive'],
+      [11,'WM 기초','Auto-Encoding Variational Bayes (VAE)','확률적 잠재 공간의 수학적 원리',['Latent Space','KL Divergence','ELBO','Sampling'],2013,'1312.6114','vae'],
+      [12,'WM 기초','World Models','World Model의 기본 아키텍처',['VAE','RNN','Dynamics','Controller'],2018,'1803.10122','world-models'],
+      [13,'WM 기초','PlaNet','행동 조건부 확률적 상태 전이',['RSSM','Prior','Posterior','Latent Dynamics'],2018,'1811.04551','planet'],
+      [14,'WM 기초','Dreamer','잠재 공간에서의 가상 경험 및 정책 학습',['Latent Imagination','Actor-Critic','Model-based RL'],2019,'1912.01603','dreamer'],
+      [15,'Driving WM','MILE','World Model과 모방 학습의 결합',['Model-based IL','Latent Rollout','BEV'],2022,'2210.07729','mile'],
+      [16,'Driving WM','OccWorld','미래 공간 점유 상태와 자차 움직임 예측',['3D Occupancy','World Model'],2023,'2311.16038','occworld'],
+      [17,'Driving WM','Drive-OccWorld','행동에 따른 미래 환경 예측 및 Planning',['Action-conditioned Prediction','Occupancy'],2024,'2408.14197','drive-occworld'],
+      [18,'Driving WM','Mitigating Covariate Shift in Imitation Learning for Autonomous Vehicles Using Latent Space Generative World Models','가상 잠재 상태를 활용한 정책 및 복구 학습',['Gaussian Sampling','Prior','Posterior','Covariate Shift'],2024,'2409.16663','mitigating-covariate-shift'],
+      [19,'WAM','DriveWAM','미래 영상과 행동의 공동 생성',['Video-Action Joint Generation','Diffusion'],2026,'2605.28544','drivewam'],
+      [20,'WAM','SimWAM','학습 시 미래 예측 및 추론 시 미래 생성 생략',['Efficient WAM','Video-Action Decoupling'],2026,'2608.07468','simwam'],
+      [21,'WAM','TrajWAM','궤적 조건부 미래 환경 학습 및 CARLA 평가',['Trajectory-conditioned Prediction','Future BEV'],2026,'2611.24192','trajwam'],
+      [22,'WAM','CLoSe-WAM','WAM의 자기 교정 및 Covariate Shift 완화',['Closed-loop Training','Recovery','Counterfactual'],2026,'2612.05381','close-wam']
+    ].map(([id,category,title,goal,tags,year,arxiv,slug]) => ({id,category,title,goal,tags,year,arxiv,slug}));
 
 const bibliography = {
   "2306.16927": {

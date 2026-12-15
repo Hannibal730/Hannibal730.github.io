@@ -1,5 +1,5 @@
-const id = location.pathname.split('/').pop().replace('.html', '');
-const paper = papers.find(p => p.arxiv === id);
+const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+const paper = papers.find(p => p.slug === slug);
 const escapeText = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try { document.documentElement.dataset.theme = localStorage.getItem('dc-curriculum-theme') || 'light'; } catch {}
 if (paper) {
