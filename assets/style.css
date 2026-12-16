@@ -21,6 +21,7 @@
     .nav a.active { color:var(--text); border-color:#fd8c73; font-weight:600; } .nav a:hover { color:var(--text); text-decoration:none; }
     .count { border-radius:20px; padding:0 7px; font-size:0.8125rem; background:var(--soft); color:var(--muted); }
     .page { max-width:1320px; padding:30px 40px 0; margin:auto; }
+    .topline .repo-heading { display:none; margin:0; }
     .repo-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:25px; }
     .repo-heading h1 { font-weight:600; font-size:2rem; margin:0; letter-spacing:-.5px; } .repo-heading .icon { color:#000; }
     [data-theme="dark"] .repo-heading .icon { color:var(--text); }
@@ -72,6 +73,8 @@
     @media (max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); gap:22px; } .page { padding:25px 24px 0; } .hero { padding:24px; } .hero h2 { font-size:2rem; } }
     .paper-thumbnail { display:none; }
     @media (min-width:761px) {
+      .topline .repo-heading { display:flex; }
+      .page > .repo-heading { display:none; }
       .paper:has(.paper-thumbnail) { grid-template-columns:minmax(0,1fr) 26% auto; }
       .paper-thumbnail { display:block; position:relative; align-self:stretch; min-width:0; }
       .paper-thumbnail img { display:block; position:absolute; inset-block:0; right:0; width:auto; max-width:100%; height:100%; object-fit:cover; }
