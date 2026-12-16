@@ -86,6 +86,8 @@
       .roadmap .step small { font-size:calc(0.75rem * 23.4 / 23); }
     }
     @media (max-width:760px) {
+      .top-actions { margin-left:0; }
+      .top-actions .breadcrumb { margin-right:auto; }
       .roadmap .step-num, .roadmap .category { font-size:0.675rem; }
       .roadmap .step strong { font-size:0.7875rem; }
       .roadmap .step small { font-size:0.73125rem; }
